@@ -1,0 +1,15 @@
+# vsim -l ../doc/simulation/tv3/tb_gain_controller.log -voptargs=+acc -onfinish stop work.tb_gain_controller 
+# Loading sv_std.std
+# Loading work.tb_gain_controller
+# Loading work.gain_controller
+# PASS press/release bounce, hold and re-arm; update at edge N+6
+# PASS three independent gain registers and band selection retention
+# PASS gain saturates at 0 and 8 without wrapping
+# PASS no-selection mode and debounced bypass toggling
+# PASS simultaneous up/down cancel; bypass independent of gain
+# PASS reset clears gain, bypass and pending debounce
+# PASS tb_gain_controller: 6 test groups, 60 state checks
+# ** Note: $finish    : ../tb/tb_gain_controller.sv(143)
+#    Time: 8551 ns  Iteration: 0  Instance: /tb_gain_controller
+# Break in Module tb_gain_controller at ../tb/tb_gain_controller.sv line 143
+# Stopped at ../tb/tb_gain_controller.sv line 143 

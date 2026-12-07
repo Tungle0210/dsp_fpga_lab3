@@ -1,0 +1,24 @@
+# vsim -l ../doc/simulation/tv3/tb_lab3_top.log -voptargs=+acc -onfinish stop work.tb_lab3_top 
+# Loading sv_std.std
+# Loading work.tb_lab3_top
+# Loading work.lab3_top
+# Loading work.audio_pll
+# Loading work.sync_bus_2ff
+# Loading work.reset_sync
+# Loading work.wm8731_config_lab2
+# Loading work.i2c_master_write
+# Loading work.gain_controller
+# Loading work.wm8731_stereo_i2s
+# Loading work.cdc_mailbox
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# PASS I2S RX/DAC stereo, 48kHz, controls, reset and PLL relock raw=1814 DAC=1817 EQ=1067 periods=1814
+# PASS TX blocked four frames: queue overrun + deadline underrun detected; reset recovers
+# PASS tb_lab3_top codec NACK prevents audio startup
+# ** Note: $finish    : ../tb/tb_lab3_top.sv(173)
+#    Time: 46066020 ns  Iteration: 1  Instance: /tb_lab3_top
+# Break in Module tb_lab3_top at ../tb/tb_lab3_top.sv line 173
+# Stopped at ../tb/tb_lab3_top.sv line 173 

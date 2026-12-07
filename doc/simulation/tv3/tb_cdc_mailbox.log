@@ -1,0 +1,9 @@
+# vsim -l ../doc/simulation/tv3/tb_cdc_mailbox.log -voptargs=+acc -onfinish stop work.tb_cdc_mailbox 
+# Loading sv_std.std
+# Loading work.tb_cdc_mailbox
+# Loading work.cdc_mailbox
+# PASS tb_cdc_mailbox 10002 atomic transfers, busy rejection, simultaneous reset with staggered release
+# ** Note: $finish    : ../tb/tb_cdc_mailbox.sv(55)
+#    Time: 880572 ns  Iteration: 1  Instance: /tb_cdc_mailbox
+# Break in Module tb_cdc_mailbox at ../tb/tb_cdc_mailbox.sv line 55
+# Stopped at ../tb/tb_cdc_mailbox.sv line 55 

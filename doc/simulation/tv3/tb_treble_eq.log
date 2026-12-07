@@ -1,0 +1,16 @@
+# vsim -l ../doc/simulation/tv3/tb_treble_eq.log -voptargs=+acc -onfinish stop work.tb_treble_eq 
+# Loading sv_std.std
+# Loading work.tb_treble_eq
+# Loading work.treble_eq
+# PASS impulse, valid bubbles and gain changes while idle
+# PASS consecutive samples at II=1, coefficient update and latency=3 cycles
+# PASS PCM endpoints and all invalid gain selectors with unity fallback
+# PASS clipping at both rails (+8/-8 samples)
+# PASS reset flushes pending samples and clears IIR history
+# PASS 48 kHz valid schedule at 50 MHz (1042/1042/1041 clocks)
+# PASS 72 single-tone and 3 multi-tone measurements, max abs error 0.00001380 dB
+# PASS tb_treble_eq: 7 test groups, 72164 checked output samples
+# ** Note: $finish    : ../tb/tb_treble_eq.sv(269)
+#    Time: 1701031 ns  Iteration: 0  Instance: /tb_treble_eq
+# Break in NamedBeginStat run_tests at ../tb/tb_treble_eq.sv line 269
+# Stopped at ../tb/tb_treble_eq.sv line 269 

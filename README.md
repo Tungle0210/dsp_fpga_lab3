@@ -4,7 +4,7 @@
 
 **QUY ĐỊNH NGÔN NGỮ:** Toàn bộ RTL và testbench sử dụng **Verilog/SystemVerilog**; **không dùng Python, MATLAB hoặc chương trình ngoài để thiết kế/xác minh bộ lọc**. Hằng số IIR đặt trực tiếp trong SystemVerilog (case/ROM hằng hoặc file `.svh`). Các phép `$sin/$cos` chỉ được phép trong **testbench mô phỏng**, không nằm trong RTL tổng hợp.
 
-> **Trạng thái: BẮT ĐẦU DỰ ÁN (Planning / Development).** README này là hướng dẫn nhóm, **không có nghĩa RTL, mô phỏng hoặc demo đã PASS**. Đọc kỹ các tài liệu liên kết trước khi viết code.
+> **Trạng thái TV3:** đã tích hợp source, chạy self-checking simulation và Quartus/TimeQuest; xem [README TV3](README_TV3.md) cùng log và điều kiện timing. **Board DE10: NOT RUN**, chưa nghiệm thu toàn bộ Lab 3.
 
 ---
 
@@ -212,7 +212,7 @@ dsp_fpga_lab3/
 | M7 | **Demo audio thật + điều chỉnh real-time** | Cả nhóm |
 | M8 | Báo cáo PDF + toàn bộ source nộp **1 ZIP** trên LMS | Leader |
 
-**Hiện các mốc M2–M8 CHƯA có kết quả PASS.**
+**Cập nhật TV3:** kết quả RTL/simulation/Quartus mới nằm trong [ma trận kiểm chứng](doc/simulation/tv3/VERIFICATION.md). M4/M7 hardware và M8 báo cáo nộp môn chưa nghiệm thu.
 
 ---
 

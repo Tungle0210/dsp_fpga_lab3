@@ -1,0 +1,76 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Mon Dec  7 22:25:42 2026
+Info: Command: quartus_sh --flow compile lab3_top
+Info: Quartus(args): compile lab3_top
+Info: Project Name = C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/quartus/project/lab3_top
+Info: Revision Name = lab3_top
+Info (125068): Revision "lab3_top" was previously opened in Quartus Prime software version 21.1.0 Lite Edition. Created Quartus Prime Default Settings File C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/quartus/project/lab3_top_assignment_defaults.qdf, which contains the default assignment setting information from Quartus Prime software version 21.1.0 Lite Edition.
+Info (125069): Default assignment values were changed in the current version of the Quartus Prime software -- changes to default assignments values are contained in file c:/altera_lite/25.1std/quartus/bin64/assignment_defaults.qdf
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  7 22:25:45 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab3_top -c lab3_top
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/cdc_mailbox.sv
+    Info (12023): Found entity 1: cdc_mailbox File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/cdc_mailbox.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/reset_sync.sv
+    Info (12023): Found entity 1: reset_sync File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/reset_sync.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv
+    Info (12023): Found entity 1: wm8731_config_lab2 File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_stereo_i2s.sv
+    Info (12023): Found entity 1: wm8731_stereo_i2s File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_stereo_i2s.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv
+    Info (12023): Found entity 1: bass_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/biquad_df1.sv
+    Info (12023): Found entity 1: biquad_df1 File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/biquad_df1.sv Line: 18
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/mid_eq.sv
+    Info (12023): Found entity 1: mid_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/mid_eq.sv Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v
+    Info (12023): Found entity 1: audio_pll File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv
+    Info (12023): Found entity 1: i2c_master_write File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/sync_bus_2ff.sv
+    Info (12023): Found entity 1: sync_bus_2ff File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/sync_bus_2ff.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv
+    Info (12023): Found entity 1: equalizer_chain File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv
+    Info (12023): Found entity 1: lab3_top File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 3
+Error (10170): Verilog HDL syntax error at gain_controller.sv(37) near text: "for";  expecting "endmodule". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv Line: 37
+Error (10170): Verilog HDL syntax error at gain_controller.sv(57) near text: "end";  expecting "endmodule". Check for and fix any syntax errors that appear immediately before or at the specified keyword. The Intel FPGA Knowledge Database contains many articles with specific details on how to resolve this error. Visit the Knowledge Database at https://www.altera.com/support/support-resources/knowledge-base/search.html and search for this specific error message number. File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv Line: 57
+Error (10112): Ignored design unit "gain_controller" at gain_controller.sv(3) due to previous errors File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv Line: 3
+Info (12021): Found 0 design units, including 0 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/treble_eq.sv
+    Info (12023): Found entity 1: treble_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/treble_eq.sv Line: 3
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 0 warnings
+    Error: Peak virtual memory: 4814 megabytes
+    Error: Processing ended: Mon Dec  7 22:26:03 2026
+    Error: Elapsed time: 00:00:18
+    Error: Total CPU time (on all processors): 00:00:21
+Error (293001): Quartus Prime Full Compilation was unsuccessful. 5 errors, 0 warnings
+Error: Flow compile (for project C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/quartus/project/lab3_top) was not successful
+Error: ERROR: Error(s) found while running an executable. See report file(s) for error message(s). Message log indicates which executable was run last.
+
+Error (23031): Evaluation of Tcl script c:/altera_lite/25.1std/quartus/common/tcl/internal/qsh_flow.tcl unsuccessful
+Error: Quartus Prime Shell was unsuccessful. 12 errors, 0 warnings
+    Error: Peak virtual memory: 4736 megabytes
+    Error: Processing ended: Mon Dec  7 22:26:04 2026
+    Error: Elapsed time: 00:00:22
+    Error: Total CPU time (on all processors): 00:00:24

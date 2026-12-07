@@ -1,0 +1,10 @@
+RTL/project source commit: a475952
+Baseline main: e7b5615a4181a0150fb200817393efb5ecade649
+Simulator: ModelSim Altera Starter Edition 10.1d 2012.11
+Quartus: 25.1std.0 Build 1129 Lite
+Units: vsim -c -do run_units.do ; exit 0
+Integration: vsim -c -do run_lab3.do ; exit 0
+Phase/backpressure final top: vsim -c -do "set lab3_tests {tb_lab3_top}; do run_lab3.do" ; exit 0
+Negative controls: vsim -c -do run_negative.do ; exit 0 (both intended assertion failures detected)
+Quartus: quartus_sh --flow compile lab3_top ; exit 0
+Board: NOT RUN

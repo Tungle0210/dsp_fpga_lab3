@@ -1,0 +1,76 @@
+Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# do run_lab3.do 
+# ** Warning: (vlib-34) Library already exists at "work".
+# 
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module biquad_df1
+# -- Compiling module bass_eq
+# -- Compiling module mid_eq
+# -- Compiling module treble_eq
+# -- Compiling module gain_controller
+# -- Compiling module equalizer_chain
+# -- Compiling module lab3_top
+# -- Compiling module cdc_mailbox
+# -- Compiling module reset_sync
+# -- Compiling module wm8731_config_lab2
+# -- Compiling module wm8731_stereo_i2s
+# -- Compiling module i2c_master_write
+# -- Compiling module sync_bus_2ff
+# -- Compiling module audio_pll
+# -- Compiling module tb_equalizer_chain
+# -- Compiling module tb_lab3_top
+# -- Compiling module tb_cdc_mailbox
+# 
+# Top level modules:
+# 	tb_equalizer_chain
+# 	tb_lab3_top
+# 	tb_cdc_mailbox
+# vsim -l ../doc/simulation/tv3/tb_equalizer_chain.log -voptargs=+acc -onfinish stop work.tb_equalizer_chain 
+# Loading sv_std.std
+# Loading work.tb_equalizer_chain
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# PASS protocol/bypass/gain snapshot/reset/clipping latency=19 cycles
+# PASS tb_equalizer_chain accepted=497295 checked=497294 (one reset-aborted), 84 response measurements
+# ** Note: $finish    : ../tb/tb_equalizer_chain.sv(125)
+#    Time: 208879620 ns  Iteration: 1  Instance: /tb_equalizer_chain
+# Break in Module tb_equalizer_chain at ../tb/tb_equalizer_chain.sv line 125
+# Stopped at ../tb/tb_equalizer_chain.sv line 125 
+# vsim -l ../doc/simulation/tv3/tb_lab3_top.log -voptargs=+acc -onfinish stop work.tb_lab3_top 
+# Loading sv_std.std
+# Loading work.tb_lab3_top
+# Loading work.lab3_top
+# Loading work.audio_pll
+# Loading work.sync_bus_2ff
+# Loading work.reset_sync
+# Loading work.wm8731_config_lab2
+# Loading work.i2c_master_write
+# Loading work.gain_controller
+# Loading work.wm8731_stereo_i2s
+# Loading work.cdc_mailbox
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# PASS I2S RX/DAC stereo, 48kHz, controls, reset and PLL relock raw=1814 DAC=1817 EQ=1067 periods=1814
+# PASS tb_lab3_top codec NACK prevents audio startup
+# ** Note: $finish    : ../tb/tb_lab3_top.sv(155)
+#    Time: 40377800 ns  Iteration: 1  Instance: /tb_lab3_top
+# Break in Module tb_lab3_top at ../tb/tb_lab3_top.sv line 155
+# Stopped at ../tb/tb_lab3_top.sv line 155 
+# vsim -l ../doc/simulation/tv3/tb_cdc_mailbox.log -voptargs=+acc -onfinish stop work.tb_cdc_mailbox 
+# Loading sv_std.std
+# Loading work.tb_cdc_mailbox
+# Loading work.cdc_mailbox
+# PASS tb_cdc_mailbox 10002 atomic transfers, busy rejection, simultaneous reset with staggered release
+# ** Note: $finish    : ../tb/tb_cdc_mailbox.sv(55)
+#    Time: 880572 ns  Iteration: 1  Instance: /tb_cdc_mailbox
+# Break in Module tb_cdc_mailbox at ../tb/tb_cdc_mailbox.sv line 55
+# Stopped at ../tb/tb_cdc_mailbox.sv line 55 

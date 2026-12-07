@@ -1,0 +1,64 @@
+Reading C:/altera/13.0sp1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# do run_negative.do 
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module equalizer_chain
+# 
+# Top level modules:
+# 	equalizer_chain
+# vsim -l ../doc/simulation/tv3/negative_bypass.log -voptargs=+acc -onfinish stop work.tb_equalizer_chain 
+# Loading sv_std.std
+# Loading work.tb_equalizer_chain
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# ** Fatal: sample 1 expected=123456 actual=34915 bypass=1
+#    Time: 1111 ns  Scope: tb_equalizer_chain File: ../tb/tb_equalizer_chain.sv Line: 30
+# ** Note: $finish    : ../tb/tb_equalizer_chain.sv(30)
+#    Time: 1111 ns  Iteration: 0  Instance: /tb_equalizer_chain
+# Break in Module tb_equalizer_chain at ../tb/tb_equalizer_chain.sv line 30
+# Stopped at ../tb/tb_equalizer_chain.sv line 30 
+PASS negative control bypass: real assertion rejected mutated RTL
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module equalizer_chain
+# 
+# Top level modules:
+# 	equalizer_chain
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module lab3_top
+# 
+# Top level modules:
+# 	lab3_top
+# vsim -l ../doc/simulation/tv3/negative_stereo.log -voptargs=+acc -onfinish stop work.tb_lab3_top 
+# Loading sv_std.std
+# Loading work.tb_lab3_top
+# Loading work.lab3_top
+# Loading work.audio_pll
+# Loading work.sync_bus_2ff
+# Loading work.reset_sync
+# Loading work.wm8731_config_lab2
+# Loading work.i2c_master_write
+# Loading work.gain_controller
+# Loading work.wm8731_stereo_i2s
+# Loading work.cdc_mailbox
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# ** Fatal: DAC frame 251 expected -6609824 got L=-6609824 R=0
+#    Time: 5248238890 ps  Scope: tb_lab3_top File: ../tb/tb_lab3_top.sv Line: 81
+# ** Note: $finish    : ../tb/tb_lab3_top.sv(81)
+#    Time: 5248238890 ps  Iteration: 0  Instance: /tb_lab3_top
+# Break in Module tb_lab3_top at ../tb/tb_lab3_top.sv line 81
+# Stopped at ../tb/tb_lab3_top.sv line 81 
+PASS negative control stereo: real assertion rejected mutated RTL
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module lab3_top
+# 
+# Top level modules:
+# 	lab3_top
