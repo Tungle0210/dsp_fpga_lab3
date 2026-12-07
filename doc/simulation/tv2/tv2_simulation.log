@@ -1,0 +1,31 @@
+TV2 SystemVerilog simulation
+Icarus Verilog version 12.0 (stable) ()
+Base commit: 229f904
+SHA-256 of compiled sources:
+a788f0d8e33e66a8a2bb31d863de779b342da590a65fa53be25b27a9ddafde14  rtl/treble_control/treble_eq.sv
+d9b99d4dc1fd5d29f7e1915f41116c6c899ae39d325c1b3f752e5186dbc28d67  rtl/treble_control/gain_controller.sv
+b22a74b571d2825aacaca0c5b9aa905f340141196514f190f9bdc41a5aff0979  tb/tb_treble_eq.sv
+a843eed42e3704e67ed1668474829e772b5e1c6f7c9cce9e0c467547c1cdd2c4  tb/tb_gain_controller.sv
+
+treble_eq
+VCD info: dumpfile tv2_treble.vcd opened for output.
+PASS impulse, valid bubbles and gain changes while idle
+PASS consecutive samples at II=1, coefficient update and latency=3 cycles
+PASS PCM endpoints and all invalid gain selectors with unity fallback
+PASS clipping at both rails (+8/-8 samples)
+PASS reset flushes pending samples and clears IIR history
+PASS 48 kHz valid schedule at 50 MHz (1042/1042/1041 clocks)
+PASS 72 single-tone and 3 multi-tone measurements, max abs error 0.00001380 dB
+PASS tb_treble_eq: 7 test groups, 72164 checked output samples
+tb/tb_treble_eq.sv:269: $finish called at 1701031000 (1ps)
+
+gain_controller
+VCD info: dumpfile tv2_gain.vcd opened for output.
+PASS press/release bounce, hold and re-arm; update at edge N+6
+PASS three independent gain registers and band selection retention
+PASS gain saturates at 0 and 8 without wrapping
+PASS no-selection mode and debounced bypass toggling
+PASS simultaneous up/down cancel; bypass independent of gain
+PASS reset clears gain, bypass and pending debounce
+PASS tb_gain_controller: 6 test groups, 60 state checks
+tb/tb_gain_controller.sv:143: $finish called at 8551000 (1ps)
