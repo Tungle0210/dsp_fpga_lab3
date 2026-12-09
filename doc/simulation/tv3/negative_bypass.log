@@ -1,0 +1,24 @@
+# vsim -l ../doc/simulation/tv3/negative_bypass.log -voptargs=+acc -onfinish stop work.tb_equalizer_chain 
+# Loading sv_std.std
+# Loading work.tb_equalizer_chain
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# ** Fatal: sample 1 expected=123456 actual=34915 bypass=1
+#    Time: 1111 ns  Scope: tb_equalizer_chain File: ../tb/tb_equalizer_chain.sv Line: 30
+# ** Note: $finish    : ../tb/tb_equalizer_chain.sv(30)
+#    Time: 1111 ns  Iteration: 0  Instance: /tb_equalizer_chain
+# Break in Module tb_equalizer_chain at ../tb/tb_equalizer_chain.sv line 30
+# Stopped at ../tb/tb_equalizer_chain.sv line 30 
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module equalizer_chain
+# 
+# Top level modules:
+# 	equalizer_chain
+# Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+# -- Compiling module lab3_top
+# 
+# Top level modules:
+# 	lab3_top

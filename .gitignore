@@ -23,3 +23,15 @@ __pycache__/
 Thumbs.db
 
 # Do NOT ignore: *.qpf, *.qsf, *.sdc, *.sv, *.v, *.hex, *.mif, evidence reports intentionally stored
+
+# Local Quartus products and simulator fallback scratch
+quartus/output/
+sim/compat/
+sim/run_units_compat.do
+*.wlf
+
+sim/negative/
+
+quartus/doc/
+quartus/project/c5_pin_model_dump.txt
+quartus/project/*_assignment_defaults.qdf

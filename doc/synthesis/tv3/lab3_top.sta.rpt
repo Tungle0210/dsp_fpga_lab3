@@ -1,0 +1,993 @@
+Timing Analyzer report for lab3_top
+Mon Dec  7 22:37:13 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1100mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1100mV 85C Model Setup Summary
+  9. Slow 1100mV 85C Model Hold Summary
+ 10. Slow 1100mV 85C Model Recovery Summary
+ 11. Slow 1100mV 85C Model Removal Summary
+ 12. Slow 1100mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1100mV 85C Model Metastability Summary
+ 14. Slow 1100mV 0C Model Fmax Summary
+ 15. Slow 1100mV 0C Model Setup Summary
+ 16. Slow 1100mV 0C Model Hold Summary
+ 17. Slow 1100mV 0C Model Recovery Summary
+ 18. Slow 1100mV 0C Model Removal Summary
+ 19. Slow 1100mV 0C Model Minimum Pulse Width Summary
+ 20. Slow 1100mV 0C Model Metastability Summary
+ 21. Fast 1100mV 85C Model Setup Summary
+ 22. Fast 1100mV 85C Model Hold Summary
+ 23. Fast 1100mV 85C Model Recovery Summary
+ 24. Fast 1100mV 85C Model Removal Summary
+ 25. Fast 1100mV 85C Model Minimum Pulse Width Summary
+ 26. Fast 1100mV 85C Model Metastability Summary
+ 27. Fast 1100mV 0C Model Setup Summary
+ 28. Fast 1100mV 0C Model Hold Summary
+ 29. Fast 1100mV 0C Model Recovery Summary
+ 30. Fast 1100mV 0C Model Removal Summary
+ 31. Fast 1100mV 0C Model Minimum Pulse Width Summary
+ 32. Fast 1100mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1100mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1100mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1100mv 0c Model)
+ 39. Signal Integrity Metrics (Fast 1100mv 85c Model)
+ 40. Setup Transfers
+ 41. Hold Transfers
+ 42. Recovery Transfers
+ 43. Removal Transfers
+ 44. Report TCCS
+ 45. Report RSKM
+ 46. Unconstrained Paths Summary
+ 47. Clock Status Summary
+ 48. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; lab3_top                                                ;
+; Device Family         ; Cyclone V                                               ;
+; Device Name           ; 5CSXFC6D6F31C6                                          ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.38        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;  38.3%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------+
+; SDC File List                                                   ;
++-----------------------------+--------+--------------------------+
+; SDC File Path               ; Status ; Read at                  ;
++-----------------------------+--------+--------------------------+
+; ../constraints/lab3_top.sdc ; OK     ; Mon Dec  7 22:37:08 2026 ;
++-----------------------------+--------+--------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                                                                                                                                                                                                                                                          ;
++-------------------------------------------------------------+-----------+---------+------------+---------+---------+------------+-----------+-------------+-------+--------+-----------+------------+----------+-------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------------------------+
+; Clock Name                                                  ; Type      ; Period  ; Frequency  ; Rise    ; Fall    ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master                                                      ; Source                                                         ; Targets                                                         ;
++-------------------------------------------------------------+-----------+---------+------------+---------+---------+------------+-----------+-------------+-------+--------+-----------+------------+----------+-------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------------------------+
+; AUD_BCLK                                                    ; Generated ; 325.549 ; 3.07 MHz   ; 0.000   ; 162.774 ;            ; 4         ; 1           ;       ;        ;           ;            ; false    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ; { wm8731_stereo_i2s:u_serial|bclk_div[1] }                      ;
+; AUD_BCLK_PIN                                                ; Generated ; 325.549 ; 3.07 MHz   ; 0.000   ; 162.774 ;            ; 1         ; 1           ;       ;        ;           ;            ; false    ; AUD_BCLK                                                    ; u_serial|bclk_div[1]|q                                         ; { AUD_BCLK }                                                    ;
+; AUD_MCLK                                                    ; Generated ; 81.387  ; 12.29 MHz  ; 0.000   ; 40.693  ;            ; 1         ; 1           ;       ;        ;           ;            ; false    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ; { AUD_XCK }                                                     ;
+; CLOCK_50                                                    ; Base      ; 20.000  ; 50.0 MHz   ; 0.000   ; 10.000  ;            ;           ;             ;       ;        ;           ;            ;          ;                                                             ;                                                                ; { CLOCK_50 }                                                    ;
+; I2S_FALL_ENABLE                                             ; Generated ; 325.549 ; 3.07 MHz   ; 162.774 ; 325.549 ;            ; 4         ; 1           ;       ;        ;           ;            ; true     ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk    ; { u_serial|channel|clk u_serial|aud_dacdat|clk }                ;
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; Generated ; 2.466   ; 405.52 MHz ; 0.000   ; 1.233   ; 50.00      ; 64        ; 519         ;       ;        ;           ;            ; false    ; CLOCK_50                                                    ; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|refclkin      ; { u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0] }   ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; 81.387  ; 12.29 MHz  ; 0.000   ; 40.693  ; 50.00      ; 33        ; 1           ;       ;        ;           ;            ; false    ; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0] ; { u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk } ;
++-------------------------------------------------------------+-----------+---------+------------+---------+---------+------------+-----------+-------------+-------+--------+-----------+------------+----------+-------------------------------------------------------------+----------------------------------------------------------------+-----------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Fmax Summary                                                                ;
++------------+-----------------+-------------------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                                  ; Note ;
++------------+-----------------+-------------------------------------------------------------+------+
+; 56.43 MHz  ; 56.43 MHz       ; CLOCK_50                                                    ;      ;
+; 123.0 MHz  ; 123.0 MHz       ; I2S_FALL_ENABLE                                             ;      ;
+; 152.53 MHz ; 152.53 MHz      ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
++------------+-----------------+-------------------------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Setup Summary                                                   ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 2.279   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 15.795  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 75.324  ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 148.421 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Hold Summary                                                    ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 0.218   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.309   ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.460   ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 152.363 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++--------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Recovery Summary                                               ;
++-------------------------------------------------------------+--------+---------------+
+; Clock                                                       ; Slack  ; End Point TNS ;
++-------------------------------------------------------------+--------+---------------+
+; CLOCK_50                                                    ; 11.511 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 78.399 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 78.516 ; 0.000         ;
++-------------------------------------------------------------+--------+---------------+
+
+
++-------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Removal Summary                                               ;
++-------------------------------------------------------------+-------+---------------+
+; Clock                                                       ; Slack ; End Point TNS ;
++-------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                    ; 0.927 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 1.019 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 1.334 ; 0.000         ;
++-------------------------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 85C Model Minimum Pulse Width Summary                                     ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 1.233   ; 0.000         ;
+; CLOCK_50                                                    ; 9.210   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 39.989  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 162.085 ; 0.000         ;
+; AUD_BCLK                                                    ; 162.199 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
+-----------------------------------------------
+; Slow 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 16
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+Worst Case Available Settling Time: 18.671 ns
+
+Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+  - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+
+
+
++---------------------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Fmax Summary                                                                 ;
++------------+-----------------+-------------------------------------------------------------+------+
+; Fmax       ; Restricted Fmax ; Clock Name                                                  ; Note ;
++------------+-----------------+-------------------------------------------------------------+------+
+; 57.22 MHz  ; 57.22 MHz       ; CLOCK_50                                                    ;      ;
+; 125.93 MHz ; 125.93 MHz      ; I2S_FALL_ENABLE                                             ;      ;
+; 159.62 MHz ; 159.62 MHz      ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ;      ;
++------------+-----------------+-------------------------------------------------------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Setup Summary                                                    ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 2.524   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 15.810  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 75.455  ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 148.443 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Hold Summary                                                     ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 0.137   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.289   ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.472   ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 152.384 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++--------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Recovery Summary                                                ;
++-------------------------------------------------------------+--------+---------------+
+; Clock                                                       ; Slack  ; End Point TNS ;
++-------------------------------------------------------------+--------+---------------+
+; CLOCK_50                                                    ; 11.841 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 78.528 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 78.625 ; 0.000         ;
++-------------------------------------------------------------+--------+---------------+
+
+
++-------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Removal Summary                                                ;
++-------------------------------------------------------------+-------+---------------+
+; Clock                                                       ; Slack ; End Point TNS ;
++-------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                    ; 0.872 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.951 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 1.258 ; 0.000         ;
++-------------------------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Slow 1100mV 0C Model Minimum Pulse Width Summary                                      ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 1.233   ; 0.000         ;
+; CLOCK_50                                                    ; 9.272   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 39.947  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 162.041 ; 0.000         ;
+; AUD_BCLK                                                    ; 162.166 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
+----------------------------------------------
+; Slow 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 16
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+Worst Case Available Settling Time: 18.691 ns
+
+Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+  - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Setup Summary                                                   ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 5.266   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 17.377  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 77.352  ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 149.568 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Hold Summary                                                    ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 0.131   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.180   ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.210   ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 152.374 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++--------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Recovery Summary                                               ;
++-------------------------------------------------------------+--------+---------------+
+; Clock                                                       ; Slack  ; End Point TNS ;
++-------------------------------------------------------------+--------+---------------+
+; CLOCK_50                                                    ; 14.134 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 79.369 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 79.511 ; 0.000         ;
++-------------------------------------------------------------+--------+---------------+
+
+
++-------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Removal Summary                                               ;
++-------------------------------------------------------------+-------+---------------+
+; Clock                                                       ; Slack ; End Point TNS ;
++-------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                    ; 0.526 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.594 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.812 ; 0.000         ;
++-------------------------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 85C Model Minimum Pulse Width Summary                                     ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 1.233   ; 0.000         ;
+; CLOCK_50                                                    ; 9.098   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 40.245  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 162.332 ; 0.000         ;
+; AUD_BCLK                                                    ; 162.636 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
+-----------------------------------------------
+; Fast 1100mV 85C Model Metastability Summary ;
+-----------------------------------------------
+Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 16
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+Worst Case Available Settling Time: 19.149 ns
+
+Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+  - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Setup Summary                                                    ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 5.597   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 17.543  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 77.780  ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 149.713 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Hold Summary                                                     ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; CLOCK_50                                                    ; 0.092   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.166   ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.200   ; 0.000         ;
+; AUD_BCLK_PIN                                                ; 152.387 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
++--------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Recovery Summary                                                ;
++-------------------------------------------------------------+--------+---------------+
+; Clock                                                       ; Slack  ; End Point TNS ;
++-------------------------------------------------------------+--------+---------------+
+; CLOCK_50                                                    ; 14.830 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 79.596 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 79.690 ; 0.000         ;
++-------------------------------------------------------------+--------+---------------+
+
+
++-------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Removal Summary                                                ;
++-------------------------------------------------------------+-------+---------------+
+; Clock                                                       ; Slack ; End Point TNS ;
++-------------------------------------------------------------+-------+---------------+
+; CLOCK_50                                                    ; 0.481 ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.544 ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 0.706 ; 0.000         ;
++-------------------------------------------------------------+-------+---------------+
+
+
++---------------------------------------------------------------------------------------+
+; Fast 1100mV 0C Model Minimum Pulse Width Summary                                      ;
++-------------------------------------------------------------+---------+---------------+
+; Clock                                                       ; Slack   ; End Point TNS ;
++-------------------------------------------------------------+---------+---------------+
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; 1.233   ; 0.000         ;
+; CLOCK_50                                                    ; 9.061   ; 0.000         ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 40.235  ; 0.000         ;
+; I2S_FALL_ENABLE                                             ; 162.322 ; 0.000         ;
+; AUD_BCLK                                                    ; 162.638 ; 0.000         ;
++-------------------------------------------------------------+---------+---------------+
+
+
+----------------------------------------------
+; Fast 1100mV 0C Model Metastability Summary ;
+----------------------------------------------
+Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+Number of Synchronizer Chains Found: 16
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+Worst Case Available Settling Time: 19.208 ns
+
+Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+  - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+  - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                                                                         ;
++--------------------------------------------------------------+---------+---------+----------+---------+---------------------+
+; Clock                                                        ; Setup   ; Hold    ; Recovery ; Removal ; Minimum Pulse Width ;
++--------------------------------------------------------------+---------+---------+----------+---------+---------------------+
+; Worst-case Slack                                             ; 2.279   ; 0.092   ; 11.511   ; 0.481   ; 1.233               ;
+;  AUD_BCLK                                                    ; N/A     ; N/A     ; N/A      ; N/A     ; 162.166             ;
+;  AUD_BCLK_PIN                                                ; 148.421 ; 152.363 ; N/A      ; N/A     ; N/A                 ;
+;  CLOCK_50                                                    ; 2.279   ; 0.092   ; 11.511   ; 0.481   ; 9.061               ;
+;  I2S_FALL_ENABLE                                             ; 75.324  ; 0.200   ; 78.516   ; 0.706   ; 162.041             ;
+;  u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A     ; N/A     ; N/A      ; N/A     ; 1.233               ;
+;  u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 15.795  ; 0.166   ; 78.399   ; 0.544   ; 39.947              ;
+; Design-wide TNS                                              ; 0.0     ; 0.0     ; 0.0      ; 0.0     ; 0.0                 ;
+;  AUD_BCLK                                                    ; N/A     ; N/A     ; N/A      ; N/A     ; 0.000               ;
+;  AUD_BCLK_PIN                                                ; 0.000   ; 0.000   ; N/A      ; N/A     ; N/A                 ;
+;  CLOCK_50                                                    ; 0.000   ; 0.000   ; 0.000    ; 0.000   ; 0.000               ;
+;  I2S_FALL_ENABLE                                             ; 0.000   ; 0.000   ; 0.000    ; 0.000   ; 0.000               ;
+;  u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; N/A     ; N/A     ; N/A      ; N/A     ; 0.000               ;
+;  u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0.000   ; 0.000   ; 0.000    ; 0.000   ; 0.000               ;
++--------------------------------------------------------------+---------+---------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; LEDR[0]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[1]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[2]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[3]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[4]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[5]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[6]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[7]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[8]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LEDR[9]       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; AUD_XCK       ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; AUD_BCLK      ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; AUD_DACLRCK   ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; AUD_ADCLRCK   ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; AUD_DACDAT    ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; FPGA_I2C_SCLK ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++------------------------------------------------------------------+
+; Input Transition Times                                           ;
++---------------+--------------+-----------------+-----------------+
+; Pin           ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++---------------+--------------+-----------------+-----------------+
+; SW[2]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[3]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[4]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[5]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[6]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[7]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[8]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[9]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; CLOCK_50      ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[0]        ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; SW[0]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; SW[1]         ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; KEY[1]        ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[2]        ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[3]        ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; AUD_ADCDAT    ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
++---------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LEDR[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[4]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[5]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[6]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[7]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.12e-07 V                   ; 3.08 V              ; 5.12e-07 V          ; 0.082 V                              ; 0.123 V                              ; 2.95e-09 s                  ; 2.27e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 5.12e-07 V                  ; 3.08 V             ; 5.12e-07 V         ; 0.082 V                             ; 0.123 V                             ; 2.95e-09 s                 ; 2.27e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[8]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[9]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.53e-07 V                   ; 3.08 V              ; 6.53e-07 V          ; 0.082 V                              ; 0.163 V                              ; 3.18e-09 s                  ; 2.31e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.53e-07 V                  ; 3.08 V             ; 6.53e-07 V         ; 0.082 V                             ; 0.163 V                             ; 3.18e-09 s                 ; 2.31e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_XCK       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_BCLK      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_ADCLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACDAT    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 6.3e-07 V                    ; 3.08 V              ; 6.3e-07 V           ; 0.072 V                              ; 0.093 V                              ; 3.12e-09 s                  ; 2.23e-09 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 6.3e-07 V                   ; 3.08 V             ; 6.3e-07 V          ; 0.072 V                             ; 0.093 V                             ; 3.12e-09 s                 ; 2.23e-09 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SCLK ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.65e-07 V                   ; 3.09 V              ; -0.0298 V           ; 0.072 V                              ; 0.118 V                              ; 5.4e-10 s                   ; 2.59e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 3.65e-07 V                  ; 3.09 V             ; -0.0298 V          ; 0.072 V                             ; 0.118 V                             ; 5.4e-10 s                  ; 2.59e-10 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.54e-07 V                   ; 3.11 V              ; -0.0675 V           ; 0.176 V                              ; 0.182 V                              ; 5.82e-10 s                  ; 2.68e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.54e-07 V                  ; 3.11 V             ; -0.0675 V          ; 0.176 V                             ; 0.182 V                             ; 5.82e-10 s                 ; 2.68e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LEDR[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[4]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[5]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[6]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[7]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.5e-05 V                    ; 3.08 V              ; 4.5e-05 V           ; 0.508 V                              ; 0.97 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 4.5e-05 V                   ; 3.08 V             ; 4.5e-05 V          ; 0.508 V                             ; 0.97 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[8]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; LEDR[9]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.44e-05 V                   ; 3.08 V              ; 5.44e-05 V          ; 0.504 V                              ; 1.04 V                               ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.44e-05 V                  ; 3.08 V             ; 5.44e-05 V         ; 0.504 V                             ; 1.04 V                              ; -                          ; -                          ; Yes                       ; Yes                       ;
+; AUD_XCK       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; AUD_BCLK      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; AUD_DACLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; AUD_ADCLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; AUD_DACDAT    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 5.28e-05 V                   ; 3.08 V              ; 5.28e-05 V          ; 0.474 V                              ; 0.896 V                              ; -                           ; -                           ; Yes                        ; Yes                        ; 3.08 V                      ; 5.28e-05 V                  ; 3.08 V             ; 5.28e-05 V         ; 0.474 V                             ; 0.896 V                             ; -                          ; -                          ; Yes                       ; Yes                       ;
+; FPGA_I2C_SCLK ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 3.68e-05 V                   ; 3.09 V              ; -0.0179 V           ; 0.118 V                              ; 0.059 V                              ; 6.25e-10 s                  ; 3.31e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 3.68e-05 V                  ; 3.09 V             ; -0.0179 V          ; 0.118 V                             ; 0.059 V                             ; 6.25e-10 s                 ; 3.31e-10 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 4.39e-05 V                   ; 3.12 V              ; -0.0432 V           ; 0.292 V                              ; 0.097 V                              ; 6.42e-10 s                  ; 3.87e-10 s                  ; Yes                        ; Yes                        ; 3.08 V                      ; 4.39e-05 V                  ; 3.12 V             ; -0.0432 V          ; 0.292 V                             ; 0.097 V                             ; 6.42e-10 s                 ; 3.87e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LEDR[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[4]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[5]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[6]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[7]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 7.09e-06 V                   ; 3.63 V              ; 7.09e-06 V          ; 0.027 V                              ; 0.004 V                              ; 2.97e-09 s                  ; 1.75e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 7.09e-06 V                  ; 3.63 V             ; 7.09e-06 V         ; 0.027 V                             ; 0.004 V                             ; 2.97e-09 s                 ; 1.75e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[8]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[9]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 9.2e-06 V                    ; 3.63 V              ; 9.2e-06 V           ; 0.028 V                              ; 0.005 V                              ; 3.21e-09 s                  ; 1.79e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 9.2e-06 V                   ; 3.63 V             ; 9.2e-06 V          ; 0.028 V                             ; 0.005 V                             ; 3.21e-09 s                 ; 1.79e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_XCK       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_BCLK      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_ADCLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.008 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.008 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACDAT    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 8.87e-06 V                   ; 3.63 V              ; 8.87e-06 V          ; 0.023 V                              ; 0.007 V                              ; 3.15e-09 s                  ; 1.72e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 8.87e-06 V                  ; 3.63 V             ; 8.87e-06 V         ; 0.023 V                             ; 0.007 V                             ; 3.15e-09 s                 ; 1.72e-09 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SCLK ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 5.03e-06 V                   ; 3.65 V              ; -0.0674 V           ; 0.139 V                              ; 0.119 V                              ; 4.93e-10 s                  ; 2.54e-10 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 5.03e-06 V                  ; 3.65 V             ; -0.0674 V          ; 0.139 V                             ; 0.119 V                             ; 4.93e-10 s                 ; 2.54e-10 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 6.35e-06 V                   ; 3.69 V              ; -0.125 V            ; 0.384 V                              ; 0.202 V                              ; 4.63e-10 s                  ; 2.66e-10 s                  ; No                         ; Yes                        ; 3.63 V                      ; 6.35e-06 V                  ; 3.69 V             ; -0.125 V           ; 0.384 V                             ; 0.202 V                             ; 4.63e-10 s                 ; 2.66e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1100mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LEDR[0]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[1]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
+; LEDR[2]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
+; LEDR[3]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[4]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[5]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[6]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[7]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000314 V                   ; 3.63 V              ; 0.000314 V          ; 0.319 V                              ; 0.04 V                               ; 3.57e-09 s                  ; 2.2e-09 s                   ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000314 V                  ; 3.63 V             ; 0.000314 V         ; 0.319 V                             ; 0.04 V                              ; 3.57e-09 s                 ; 2.2e-09 s                  ; Yes                       ; Yes                       ;
+; LEDR[8]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
+; LEDR[9]       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000387 V                   ; 3.63 V              ; 0.000387 V          ; 0.319 V                              ; 0.056 V                              ; 3.8e-09 s                   ; 2.25e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000387 V                  ; 3.63 V             ; 0.000387 V         ; 0.319 V                             ; 0.056 V                             ; 3.8e-09 s                  ; 2.25e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_XCK       ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_BCLK      ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_ADCLRCK   ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; AUD_DACDAT    ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000375 V                   ; 3.63 V              ; 0.000375 V          ; 0.297 V                              ; 0.036 V                              ; 3.74e-09 s                  ; 2.17e-09 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000375 V                  ; 3.63 V             ; 0.000375 V         ; 0.297 V                             ; 0.036 V                             ; 3.74e-09 s                 ; 2.17e-09 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SCLK ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000258 V                   ; 3.64 V              ; -0.0174 V           ; 0.202 V                              ; 0.034 V                              ; 5.51e-10 s                  ; 2.84e-10 s                  ; Yes                        ; Yes                        ; 3.63 V                      ; 0.000258 V                  ; 3.64 V             ; -0.0174 V          ; 0.202 V                             ; 0.034 V                             ; 5.51e-10 s                 ; 2.84e-10 s                 ; Yes                       ; Yes                       ;
+; FPGA_I2C_SDAT ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.63 V                       ; 0.000312 V                   ; 3.68 V              ; -0.0512 V           ; 0.226 V                              ; 0.205 V                              ; 5.93e-10 s                  ; 2.92e-10 s                  ; No                         ; Yes                        ; 3.63 V                      ; 0.000312 V                  ; 3.68 V             ; -0.0512 V          ; 0.226 V                             ; 0.205 V                             ; 5.93e-10 s                 ; 2.92e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Setup Transfers                                                                                                                                                           ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+; From Clock                                                  ; To Clock                                                    ; RR Paths     ; FR Paths ; RF Paths ; FF Paths ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+; I2S_FALL_ENABLE                                             ; AUD_BCLK_PIN                                                ; 3            ; 0        ; 0        ; 0        ;
+; CLOCK_50                                                    ; CLOCK_50                                                    ; > 2147483647 ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                    ; 28           ; 0        ; 0        ; 0        ;
+; AUD_BCLK                                                    ; I2S_FALL_ENABLE                                             ; 2            ; 2        ; 0        ; 0        ;
+; I2S_FALL_ENABLE                                             ; I2S_FALL_ENABLE                                             ; 13           ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; I2S_FALL_ENABLE                                             ; 77           ; 0        ; 0        ; 0        ;
+; AUD_BCLK                                                    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 109          ; 109      ; 0        ; 0        ;
+; AUD_BCLK_PIN                                                ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0            ; 24       ; 0        ; 0        ;
+; CLOCK_50                                                    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 53           ; 0        ; 0        ; 0        ;
+; I2S_FALL_ENABLE                                             ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 98           ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 1406         ; 0        ; 0        ; 0        ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Hold Transfers                                                                                                                                                            ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+; From Clock                                                  ; To Clock                                                    ; RR Paths     ; FR Paths ; RF Paths ; FF Paths ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+; I2S_FALL_ENABLE                                             ; AUD_BCLK_PIN                                                ; 3            ; 0        ; 0        ; 0        ;
+; CLOCK_50                                                    ; CLOCK_50                                                    ; > 2147483647 ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; CLOCK_50                                                    ; 28           ; 0        ; 0        ; 0        ;
+; AUD_BCLK                                                    ; I2S_FALL_ENABLE                                             ; 2            ; 2        ; 0        ; 0        ;
+; I2S_FALL_ENABLE                                             ; I2S_FALL_ENABLE                                             ; 13           ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; I2S_FALL_ENABLE                                             ; 77           ; 0        ; 0        ; 0        ;
+; AUD_BCLK                                                    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 109          ; 109      ; 0        ; 0        ;
+; AUD_BCLK_PIN                                                ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 0            ; 24       ; 0        ; 0        ;
+; CLOCK_50                                                    ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 53           ; 0        ; 0        ; 0        ;
+; I2S_FALL_ENABLE                                             ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 98           ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 1406         ; 0        ; 0        ; 0        ;
++-------------------------------------------------------------+-------------------------------------------------------------+--------------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Recovery Transfers                                                                                                                                                    ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+; From Clock                                                  ; To Clock                                                    ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+; CLOCK_50                                                    ; CLOCK_50                                                    ; 5212     ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; I2S_FALL_ENABLE                                             ; 2        ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 244      ; 0        ; 0        ; 0        ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removal Transfers                                                                                                                                                     ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+; From Clock                                                  ; To Clock                                                    ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+; CLOCK_50                                                    ; CLOCK_50                                                    ; 5212     ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; I2S_FALL_ENABLE                                             ; 2        ; 0        ; 0        ; 0        ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; 244      ; 0        ; 0        ; 0        ;
++-------------------------------------------------------------+-------------------------------------------------------------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Status Summary                                                                                                                                ;
++-------------------------------------------------------------+-------------------------------------------------------------+-----------+-------------+
+; Target                                                      ; Clock                                                       ; Type      ; Status      ;
++-------------------------------------------------------------+-------------------------------------------------------------+-----------+-------------+
+; AUD_BCLK                                                    ; AUD_BCLK_PIN                                                ; Generated ; Constrained ;
+; AUD_XCK                                                     ; AUD_MCLK                                                    ; Generated ; Constrained ;
+; CLOCK_50                                                    ; CLOCK_50                                                    ; Base      ; Constrained ;
+; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]   ; Generated ; Constrained ;
+; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk ; Generated ; Constrained ;
+; u_serial|aud_dacdat|clk                                     ; I2S_FALL_ENABLE                                             ; Generated ; Constrained ;
+; u_serial|channel|clk                                        ; I2S_FALL_ENABLE                                             ; Generated ; Constrained ;
+; wm8731_stereo_i2s:u_serial|bclk_div[1]                      ; AUD_BCLK                                                    ; Generated ; Constrained ;
++-------------------------------------------------------------+-------------------------------------------------------------+-----------+-------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  7 22:37:06 2026
+Info: Command: quartus_sta lab3_top -c lab3_top
+Info: qsta_default_script.tcl version: #1
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (21077): Low junction temperature is 0 degrees C
+Info (21077): High junction temperature is 85 degrees C
+Info (332104): Reading SDC File: '../constraints/lab3_top.sdc'
+Info (332110): Deriving PLL clocks
+    Info (332110): create_generated_clock -source {u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|refclkin} -divide_by 64 -multiply_by 519 -duty_cycle 50.00 -name {u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]} {u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0]}
+    Info (332110): create_generated_clock -source {u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|vco0ph[0]} -divide_by 33 -duty_cycle 50.00 -name {u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk} {u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk}
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1100mV 85C Model
+Info (332146): Worst-case setup slack is 2.279
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.279               0.000 CLOCK_50 
+    Info (332119):    15.795               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    75.324               0.000 I2S_FALL_ENABLE 
+    Info (332119):   148.421               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case hold slack is 0.218
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.218               0.000 CLOCK_50 
+    Info (332119):     0.309               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.460               0.000 I2S_FALL_ENABLE 
+    Info (332119):   152.363               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case recovery slack is 11.511
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    11.511               0.000 CLOCK_50 
+    Info (332119):    78.399               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    78.516               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case removal slack is 0.927
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.927               0.000 CLOCK_50 
+    Info (332119):     1.019               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.334               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case minimum pulse width slack is 1.233
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.233               0.000 u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.210               0.000 CLOCK_50 
+    Info (332119):    39.989               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):   162.085               0.000 I2S_FALL_ENABLE 
+    Info (332119):   162.199               0.000 AUD_BCLK 
+Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+    Info (332114): Worst Case Available Settling Time: 18.671 ns
+    Info (332114): 
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Slow 1100mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 2.524
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     2.524               0.000 CLOCK_50 
+    Info (332119):    15.810               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    75.455               0.000 I2S_FALL_ENABLE 
+    Info (332119):   148.443               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case hold slack is 0.137
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.137               0.000 CLOCK_50 
+    Info (332119):     0.289               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.472               0.000 I2S_FALL_ENABLE 
+    Info (332119):   152.384               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case recovery slack is 11.841
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    11.841               0.000 CLOCK_50 
+    Info (332119):    78.528               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    78.625               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case removal slack is 0.872
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.872               0.000 CLOCK_50 
+    Info (332119):     0.951               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     1.258               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case minimum pulse width slack is 1.233
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.233               0.000 u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.272               0.000 CLOCK_50 
+    Info (332119):    39.947               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):   162.041               0.000 I2S_FALL_ENABLE 
+    Info (332119):   162.166               0.000 AUD_BCLK 
+Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+    Info (332114): Worst Case Available Settling Time: 18.691 ns
+    Info (332114): 
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Fast 1100mV 85C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 5.266
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     5.266               0.000 CLOCK_50 
+    Info (332119):    17.377               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    77.352               0.000 I2S_FALL_ENABLE 
+    Info (332119):   149.568               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case hold slack is 0.131
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.131               0.000 CLOCK_50 
+    Info (332119):     0.180               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.210               0.000 I2S_FALL_ENABLE 
+    Info (332119):   152.374               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case recovery slack is 14.134
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    14.134               0.000 CLOCK_50 
+    Info (332119):    79.369               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    79.511               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case removal slack is 0.526
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.526               0.000 CLOCK_50 
+    Info (332119):     0.594               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.812               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case minimum pulse width slack is 1.233
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.233               0.000 u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.098               0.000 CLOCK_50 
+    Info (332119):    40.245               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):   162.332               0.000 I2S_FALL_ENABLE 
+    Info (332119):   162.636               0.000 AUD_BCLK 
+Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+    Info (332114): Worst Case Available Settling Time: 19.149 ns
+    Info (332114): 
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 79.4
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info: Analyzing Fast 1100mV 0C Model
+Info (332097): The following timing edges are non-unate.  The Timing Analyzer will assume pos-unate behavior for these edges in the clock network.
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL  from: refclkin  to: fbclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER  from: vco0ph[0]  to: divclk
+    Info (332098): Cell: u_audio_pll|u_pll|general[0].gpll~PLL_REFCLK_SELECT  from: clkin[0]  to: clkout
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 5.597
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     5.597               0.000 CLOCK_50 
+    Info (332119):    17.543               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    77.780               0.000 I2S_FALL_ENABLE 
+    Info (332119):   149.713               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case hold slack is 0.092
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.092               0.000 CLOCK_50 
+    Info (332119):     0.166               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.200               0.000 I2S_FALL_ENABLE 
+    Info (332119):   152.387               0.000 AUD_BCLK_PIN 
+Info (332146): Worst-case recovery slack is 14.830
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    14.830               0.000 CLOCK_50 
+    Info (332119):    79.596               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):    79.690               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case removal slack is 0.481
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.481               0.000 CLOCK_50 
+    Info (332119):     0.544               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):     0.706               0.000 I2S_FALL_ENABLE 
+Info (332146): Worst-case minimum pulse width slack is 1.233
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     1.233               0.000 u_audio_pll|u_pll|general[0].gpll~FRACTIONAL_PLL|vcoph[0] 
+    Info (332119):     9.061               0.000 CLOCK_50 
+    Info (332119):    40.235               0.000 u_audio_pll|u_pll|general[0].gpll~PLL_OUTPUT_COUNTER|divclk 
+    Info (332119):   162.322               0.000 I2S_FALL_ENABLE 
+    Info (332119):   162.638               0.000 AUD_BCLK 
+Info (332114): Report Metastability: Found 16 synchronizer chains.
+    Info (332114): Worst-Case MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+    Info (332114): Typical MTBF of Design is 1e+09 years or 3.15e+16 seconds.
+
+    Info (332114): Number of Synchronizer Chains Found: 16
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 0.562
+    Info (332114): Worst Case Available Settling Time: 19.208 ns
+    Info (332114): 
+    Info (332114): Worst-Case MTBF values are calculated based on the worst-case silicon characteristics, with worst-case operating conditions.
+    Info (332114):   - Under worst-case conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 5.2
+    Info (332114): Typical MTBF values are calculated based on the nominal silicon characteristics, at nominal operating conditions.
+    Info (332114):   - Under typical conditions, an increase of 100ps in available settling time will increase MTBF values by a factor of 17.8
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 5415 megabytes
+    Info: Processing ended: Mon Dec  7 22:37:13 2026
+    Info: Elapsed time: 00:00:07
+    Info: Total CPU time (on all processors): 00:00:09
+
+

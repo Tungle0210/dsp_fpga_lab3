@@ -13,7 +13,7 @@ module gain_controller #(
     output logic       bypass
 );
     localparam integer COUNT_WIDTH = DEBOUNCE_CYCLES <= 1 ? 1 : $clog2(DEBOUNCE_CYCLES);
-    localparam logic [COUNT_WIDTH-1:0] LAST_COUNT = COUNT_WIDTH'(DEBOUNCE_CYCLES - 1);
+    localparam logic [COUNT_WIDTH-1:0] LAST_COUNT = DEBOUNCE_CYCLES - 1;
 
     logic [1:0] sw_meta, sw_sync;
     logic [3:1] key_meta, key_sync, key_stable, press;
@@ -34,7 +34,9 @@ module gain_controller #(
 
     // Two-flop synchronization and a stable-time counter follow Lab 1's debounce
     // pattern. Both press and release are filtered, but only a press emits a pulse.
-    for (genvar key = 1; key <= 3; key++) begin : debounce_key
+    genvar key;
+    generate
+    for (key = 1; key <= 3; key = key + 1) begin : debounce_key
         logic [COUNT_WIDTH-1:0] count;
         always_ff @(posedge clk or negedge rst_n) begin
             if (!rst_n) begin
@@ -55,6 +57,8 @@ module gain_controller #(
             end
         end
     end
+
+    endgenerate
 
     function automatic logic [3:0] step_gain(input logic [3:0] level, input logic up);
         if (up)

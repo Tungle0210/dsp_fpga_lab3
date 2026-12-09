@@ -1,0 +1,133 @@
+# EE3041 Lab2 integrated DE10-Standard TV3; see evidence/debug for actual build status
+set_global_assignment -name FAMILY "Cyclone V"
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name SEED 1
+set_global_assignment -name DEVICE 5CSXFC6D6F31C6
+set_global_assignment -name TOP_LEVEL_ENTITY lab3_top
+
+# CLOCK_50
+set_location_assignment PIN_AF14 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+
+# Audio CODEC
+set_location_assignment PIN_AF30 -to AUD_BCLK
+set_location_assignment PIN_AF29 -to AUD_DACDAT
+set_location_assignment PIN_AG30 -to AUD_DACLRCK
+set_location_assignment PIN_AH30 -to AUD_XCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_BCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACDAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_DACLRCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_XCK
+
+# I2C cau hinh WM8731
+set_location_assignment PIN_Y24 -to FPGA_I2C_SCLK
+set_location_assignment PIN_Y23 -to FPGA_I2C_SDAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SCLK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to FPGA_I2C_SDAT
+
+# Phim bam
+set_location_assignment PIN_AJ4 -to KEY[0]
+set_location_assignment PIN_AK4 -to KEY[1]
+set_location_assignment PIN_AA14 -to KEY[2]
+set_location_assignment PIN_AA15 -to KEY[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[3]
+
+# Cong tac
+set_location_assignment PIN_AB30 -to SW[0]
+set_location_assignment PIN_Y27 -to SW[1]
+set_location_assignment PIN_AB28 -to SW[2]
+set_location_assignment PIN_AC30 -to SW[3]
+set_location_assignment PIN_W25 -to SW[4]
+set_location_assignment PIN_V25 -to SW[5]
+set_location_assignment PIN_AC28 -to SW[6]
+set_location_assignment PIN_AD30 -to SW[7]
+set_location_assignment PIN_AC29 -to SW[8]
+set_location_assignment PIN_AA30 -to SW[9]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[0]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[1]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[2]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[3]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[4]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[5]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[6]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[7]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[8]
+set_instance_assignment -name IO_STANDARD "2.5 V" -to SW[9]
+
+# LED do
+set_location_assignment PIN_AA24 -to LEDR[0]
+set_location_assignment PIN_AB23 -to LEDR[1]
+set_location_assignment PIN_AC23 -to LEDR[2]
+set_location_assignment PIN_AD24 -to LEDR[3]
+set_location_assignment PIN_AG25 -to LEDR[4]
+set_location_assignment PIN_AF25 -to LEDR[5]
+set_location_assignment PIN_AE24 -to LEDR[6]
+set_location_assignment PIN_AF24 -to LEDR[7]
+set_location_assignment PIN_AB22 -to LEDR[8]
+set_location_assignment PIN_AC22 -to LEDR[9]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[8]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LEDR[9]
+
+
+# ADC pins confirmed against DE10-Standard User Manual Table 3-15
+set_location_assignment PIN_AH29 -to AUD_ADCLRCK
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCLRCK
+set_location_assignment PIN_AJ29 -to AUD_ADCDAT
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT
+
+set_global_assignment -name LAST_QUARTUS_VERSION "25.1std.0 Lite Edition"
+
+# Chi dinh synchronizer thuc te cua Lab1, khong sua source ke thua.
+set_global_assignment -name OPTIMIZE_FOR_METASTABILITY ON
+set_instance_assignment -name SYNCHRONIZER_IDENTIFICATION "FORCED IF ASYNCHRONOUS" -to "*u_lock_sync*sync_ff1*"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "LEDR[*]"
+set_instance_assignment -name SLEW_RATE 0 -to "LEDR[*]"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "AUD_XCK"
+set_instance_assignment -name SLEW_RATE 0 -to "AUD_XCK"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "AUD_BCLK"
+set_instance_assignment -name SLEW_RATE 0 -to "AUD_BCLK"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "AUD_DACLRCK"
+set_instance_assignment -name SLEW_RATE 0 -to "AUD_DACLRCK"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "AUD_ADCLRCK"
+set_instance_assignment -name SLEW_RATE 0 -to "AUD_ADCLRCK"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "AUD_DACDAT"
+set_instance_assignment -name SLEW_RATE 0 -to "AUD_DACDAT"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "FPGA_I2C_SCLK"
+set_instance_assignment -name SLEW_RATE 1 -to "FPGA_I2C_SCLK"
+set_instance_assignment -name CURRENT_STRENGTH_NEW "8MA" -to "FPGA_I2C_SDAT"
+set_instance_assignment -name SLEW_RATE 1 -to "FPGA_I2C_SDAT"
+
+# Keep generated SOF / Fitter / TimeQuest files outside the source directory.
+
+set_global_assignment -name MIN_CORE_JUNCTION_TEMP 0
+set_global_assignment -name MAX_CORE_JUNCTION_TEMP 85
+set_global_assignment -name POWER_PRESET_COOLING_SOLUTION "23 MM HEAT SINK WITH 200 LFPM AIRFLOW"
+set_global_assignment -name POWER_BOARD_THERMAL_MODEL "NONE (CONSERVATIVE)"
+set_global_assignment -name SEARCH_PATH ../../coeff
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../output/lab3_top
+set_global_assignment -name SDC_FILE ../constraints/lab3_top.sdc
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/audio/cdc_mailbox.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/audio/reset_sync.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/audio/wm8731_config_lab2.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/audio/wm8731_stereo_i2s.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/bass_mid/bass_eq.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/bass_mid/biquad_df1.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/bass_mid/mid_eq.sv
+set_global_assignment -name VERILOG_FILE ../../rtl/common/audio_pll.v
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/common/i2c_master_write.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/common/sync_bus_2ff.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/top/equalizer_chain.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/top/lab3_top.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/treble_control/gain_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE ../../rtl/treble_control/treble_eq.sv

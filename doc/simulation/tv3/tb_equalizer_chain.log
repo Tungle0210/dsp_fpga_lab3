@@ -1,0 +1,14 @@
+# vsim -l ../doc/simulation/tv3/tb_equalizer_chain.log -voptargs=+acc -onfinish stop work.tb_equalizer_chain 
+# Loading sv_std.std
+# Loading work.tb_equalizer_chain
+# Loading work.equalizer_chain
+# Loading work.bass_eq
+# Loading work.biquad_df1
+# Loading work.mid_eq
+# Loading work.treble_eq
+# PASS protocol/bypass/gain snapshot/reset/clipping latency=19 cycles
+# PASS tb_equalizer_chain accepted=497295 checked=497294 (one reset-aborted), 84 response measurements
+# ** Note: $finish    : ../tb/tb_equalizer_chain.sv(125)
+#    Time: 208879620 ns  Iteration: 1  Instance: /tb_equalizer_chain
+# Break in Module tb_equalizer_chain at ../tb/tb_equalizer_chain.sv line 125
+# Stopped at ../tb/tb_equalizer_chain.sv line 125 

@@ -1,0 +1,60 @@
+# vsim -l ../doc/simulation/tv3/tb_mid_eq.log -voptargs=+acc -onfinish stop work.tb_mid_eq 
+# Loading sv_std.std
+# Loading work.tb_mid_eq
+# Loading work.mid_eq
+# Loading work.biquad_df1
+# ======== tb_mid_eq : bat dau ========
+# [T1] Doi chieu bang he so Q5.27 voi cong thuc RBJ (real trong SV)
+#      sai lech he so lon nhat so voi RBJ = 3.589383e-009 (1 LSB Q5.27 = 7.450581e-009)
+# [T2] Latency
+#      LATENCY = 7 chu ky clock (input_valid -> output_valid), con lai 1035 / 1042 clk moi mau 48 kHz
+# [T3] Reset giua luc dang xu ly
+#      sau reset: sai lech lon nhat = 1 LSB
+# [T4] Impulse (x[0]=2^22), 9 muc gain, 3000 mau, so voi golden
+#      gain_sel=0: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=1: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=2: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=3: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=4: sai lech max = 0 LSB, y[2999] = 0
+#      gain_sel=5: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=6: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=7: sai lech max = 1 LSB, y[2999] = 0
+#      gain_sel=8: sai lech max = 1 LSB, y[2999] = 0
+# [T5] Ma tran gain do (correlation) vs ly thuyet tu he so [dB]
+#      sel  nom_dB |      100 Hz      |      1 kHz       |     10 kHz
+#      0    -12   |  -0.282 (th  -0.282) | -12.000 (th -12.000) |  -0.207 (th  -0.207) 
+#      1     -9   |  -0.188 (th  -0.188) |  -9.000 (th  -9.000) |  -0.138 (th  -0.138) 
+#      2     -6   |  -0.115 (th  -0.115) |  -6.000 (th  -6.000) |  -0.084 (th  -0.084) 
+#      3     -3   |  -0.054 (th  -0.054) |  -3.000 (th  -3.000) |  -0.040 (th  -0.040) 
+#      4      0   |  -0.000 (th   0.000) |  -0.000 (th   0.000) |  -0.000 (th   0.000) 
+#      5      3   |   0.054 (th   0.054) |   3.000 (th   3.000) |   0.040 (th   0.040) 
+#      6      6   |   0.115 (th   0.115) |   6.000 (th   6.000) |   0.084 (th   0.084) 
+#      7      9   |   0.188 (th   0.188) |   9.000 (th   9.000) |   0.138 (th   0.138) 
+#      8     12   |   0.282 (th   0.282) |  12.000 (th  12.000) |   0.207 (th   0.207) 
+# [T6] Quet tan so 20 Hz..20 kHz -> freq_response_mid.csv
+# [T7] Multi-tone 100 Hz + 1 kHz + 10 kHz (moi thanh phan 3e5)
+#      sel=0: 100Hz  -0.282 (th  -0.282) | 1k -12.000 (th -12.000) | 10k  -0.207 (th  -0.207) | sai lech max 1 LSB
+#      sel=2: 100Hz  -0.115 (th  -0.115) | 1k  -6.000 (th  -6.000) | 10k  -0.084 (th  -0.084) | sai lech max 1 LSB
+#      sel=6: 100Hz   0.115 (th   0.115) | 1k   6.000 (th   6.000) | 10k   0.084 (th   0.084) | sai lech max 1 LSB
+#      sel=8: 100Hz   0.282 (th   0.282) | 1k  12.000 (th  12.000) | 10k   0.207 (th   0.207) | sai lech max 1 LSB
+# [T8] Gioi han du lieu: +FS, -FS, sin full-scale +12 dB, Nyquist +-FS
+#      DC +FS (sel=8): y_cuoi = 8388603 (max=8388607)
+#      DC -FS (sel=8): y_cuoi = -8388604 (min=-8388608)
+#      sin 1000 Hz full-scale, sel=0: so mau bao hoa = 0, sai lech max = 1 LSB
+#      sin 1000 Hz full-scale, sel=4: so mau bao hoa = 84, sai lech max = 0 LSB
+#      sin 1000 Hz full-scale, sel=8: so mau bao hoa = 3490, sai lech max = 1 LSB
+#      day +-FS luan phien, sel=8: sai lech max = 1 LSB
+#      2000 mau ngau nhien full-scale, sel=8: sai lech max = 1 LSB
+# [T9] Handshake va dung nhip 48 kHz (1042 clk/mau), 200 mau
+#      200 mau vao -> 200 mau ra, sai lech max = 1 LSB
+# [T10] Doi gain_sel ngay sau input_valid (he so phai chot nguyen bo)
+#      sai lech max = 1 LSB
+# [T11] gain_sel = 9..15 phai ep ve 0 dB (sel=4)
+#      OK (sai lech max sel=15: 0 LSB)
+# --------------------------------------------
+# Tong so check: 487296, loi: 0, latency = 7 clk
+# TB_MID_EQ: PASS
+# ** Note: $finish    : ../tb/tb_mid_eq.sv(533)
+#    Time: 82091560 ns  Iteration: 1  Instance: /tb_mid_eq
+# Break in Module tb_mid_eq at ../tb/tb_mid_eq.sv line 533
+# Stopped at ../tb/tb_mid_eq.sv line 533 

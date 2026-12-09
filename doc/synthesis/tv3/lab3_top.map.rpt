@@ -1,0 +1,1387 @@
+Analysis & Synthesis report for lab3_top
+Mon Dec  7 22:36:16 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|st
+ 10. State Machine - |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|st
+ 11. State Machine - |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state
+ 12. Registers Removed During Synthesis
+ 13. Removed Registers Triggering Further Register Optimizations
+ 14. General Register Statistics
+ 15. Inverted Register Statistics
+ 16. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 17. Source assignments for reset_sync:u_reset_sys
+ 18. Source assignments for reset_sync:u_reset_audio
+ 19. Source assignments for cdc_mailbox:u_rx_mailbox
+ 20. Source assignments for cdc_mailbox:u_tx_mailbox
+ 21. Parameter Settings for User Entity Instance: Top-level Entity: |lab3_top
+ 22. Parameter Settings for User Entity Instance: audio_pll:u_audio_pll|altera_pll:u_pll
+ 23. Parameter Settings for User Entity Instance: sync_bus_2ff:u_lock_sync
+ 24. Parameter Settings for User Entity Instance: wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c
+ 25. Parameter Settings for User Entity Instance: sync_bus_2ff:u_ready_sync
+ 26. Parameter Settings for User Entity Instance: sync_bus_2ff:u_sw_sync
+ 27. Parameter Settings for User Entity Instance: gain_controller:u_control
+ 28. Parameter Settings for User Entity Instance: cdc_mailbox:u_rx_mailbox
+ 29. Parameter Settings for User Entity Instance: cdc_mailbox:u_tx_mailbox
+ 30. Parameter Settings for User Entity Instance: sync_bus_2ff:u_overrun_sync
+ 31. Port Connectivity Checks: "equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad"
+ 32. Port Connectivity Checks: "equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad"
+ 33. Port Connectivity Checks: "equalizer_chain:u_eq"
+ 34. Port Connectivity Checks: "cdc_mailbox:u_rx_mailbox"
+ 35. Port Connectivity Checks: "wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c"
+ 36. Port Connectivity Checks: "audio_pll:u_audio_pll|altera_pll:u_pll"
+ 37. Post-Synthesis Netlist Statistics for Top Partition
+ 38. Elapsed Time Per Partition
+ 39. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Mon Dec  7 22:36:16 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; lab3_top                                        ;
+; Top-level Entity Name           ; lab3_top                                        ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 1778                                            ;
+; Total pins                      ; 33                                              ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 21                                              ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 1                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CSXFC6D6F31C6     ;                    ;
+; Top-level entity name                                                           ; lab3_top           ; lab3_top           ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; Maximum processors allowed for parallel compilation                             ; 2                  ;                    ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                                    ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 20          ;
+; Maximum allowed            ; 2           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 2           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.1%      ;
++----------------------------+-------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                                                                            ;
++---------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path            ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                                                             ; Library ;
++---------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------+---------+
+; ../../rtl/audio/cdc_mailbox.sv              ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/cdc_mailbox.sv              ;         ;
+; ../../rtl/audio/reset_sync.sv               ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/reset_sync.sv               ;         ;
+; ../../rtl/audio/wm8731_config_lab2.sv       ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv       ;         ;
+; ../../rtl/audio/wm8731_stereo_i2s.sv        ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_stereo_i2s.sv        ;         ;
+; ../../rtl/bass_mid/bass_eq.sv               ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv               ;         ;
+; ../../rtl/bass_mid/biquad_df1.sv            ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/biquad_df1.sv            ;         ;
+; ../../rtl/bass_mid/mid_eq.sv                ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/mid_eq.sv                ;         ;
+; ../../rtl/common/audio_pll.v                ; yes             ; User Verilog HDL File        ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v                ;         ;
+; ../../rtl/common/i2c_master_write.sv        ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv        ;         ;
+; ../../rtl/common/sync_bus_2ff.sv            ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/sync_bus_2ff.sv            ;         ;
+; ../../rtl/top/equalizer_chain.sv            ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv            ;         ;
+; ../../rtl/top/lab3_top.sv                   ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv                   ;         ;
+; ../../rtl/treble_control/gain_controller.sv ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv ;         ;
+; ../../rtl/treble_control/treble_eq.sv       ; yes             ; User SystemVerilog HDL File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/treble_eq.sv       ;         ;
+; bass_coeff.svh                              ; yes             ; Auto-Found Unspecified File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/coeff/bass_coeff.svh                  ;         ;
+; mid_coeff.svh                               ; yes             ; Auto-Found Unspecified File  ; C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/coeff/mid_coeff.svh                   ;         ;
+; altera_pll.v                                ; yes             ; Megafunction                 ; c:/altera_lite/25.1std/quartus/libraries/megafunctions/altera_pll.v                                                      ;         ;
++---------------------------------------------+-----------------+------------------------------+--------------------------------------------------------------------------------------------------------------------------+---------+
+
+
++--------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                  ;
++---------------------------------------------+----------------+
+; Resource                                    ; Usage          ;
++---------------------------------------------+----------------+
+; Estimate of Logic utilization (ALMs needed) ; 1199           ;
+;                                             ;                ;
+; Combinational ALUT usage for logic          ; 1885           ;
+;     -- 7 input functions                    ; 6              ;
+;     -- 6 input functions                    ; 302            ;
+;     -- 5 input functions                    ; 222            ;
+;     -- 4 input functions                    ; 293            ;
+;     -- <=3 input functions                  ; 1062           ;
+;                                             ;                ;
+; Dedicated logic registers                   ; 1778           ;
+;                                             ;                ;
+; I/O pins                                    ; 33             ;
+;                                             ;                ;
+; Total DSP Blocks                            ; 21             ;
+;                                             ;                ;
+; Total PLLs                                  ; 1              ;
+;     -- PLLs                                 ; 1              ;
+;                                             ;                ;
+; Maximum fan-out node                        ; CLOCK_50~input ;
+; Maximum fan-out                             ; 1535           ;
+; Total fan-out                               ; 15509          ;
+; Average fan-out                             ; 4.13           ;
++---------------------------------------------+----------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                               ;
++----------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------+--------------------+--------------+
+; Compilation Hierarchy Node       ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                               ; Entity Name        ; Library Name ;
++----------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------+--------------------+--------------+
+; |lab3_top                        ; 1885 (19)           ; 1778 (78)                 ; 0                 ; 21         ; 33   ; 0            ; |lab3_top                                                         ; lab3_top           ; work         ;
+;    |audio_pll:u_audio_pll|       ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|audio_pll:u_audio_pll                                   ; audio_pll          ; work         ;
+;       |altera_pll:u_pll|         ; 0 (0)               ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|audio_pll:u_audio_pll|altera_pll:u_pll                  ; altera_pll         ; work         ;
+;    |cdc_mailbox:u_rx_mailbox|    ; 2 (2)               ; 56 (56)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|cdc_mailbox:u_rx_mailbox                                ; cdc_mailbox        ; work         ;
+;    |cdc_mailbox:u_tx_mailbox|    ; 2 (2)               ; 104 (104)                 ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|cdc_mailbox:u_tx_mailbox                                ; cdc_mailbox        ; work         ;
+;    |equalizer_chain:u_eq|        ; 1602 (3)            ; 1267 (65)                 ; 0                 ; 21         ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq                                    ; equalizer_chain    ; work         ;
+;       |bass_eq:u_bass|           ; 472 (135)           ; 340 (0)                   ; 0                 ; 3          ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass                     ; bass_eq            ; work         ;
+;          |biquad_df1:u_biquad|   ; 337 (337)           ; 340 (340)                 ; 0                 ; 3          ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad ; biquad_df1         ; work         ;
+;       |mid_eq:u_mid|             ; 454 (134)           ; 337 (0)                   ; 0                 ; 3          ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid                       ; mid_eq             ; work         ;
+;          |biquad_df1:u_biquad|   ; 320 (320)           ; 337 (337)                 ; 0                 ; 3          ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad   ; biquad_df1         ; work         ;
+;       |treble_eq:u_treble|       ; 673 (673)           ; 525 (525)                 ; 0                 ; 15         ; 0    ; 0            ; |lab3_top|equalizer_chain:u_eq|treble_eq:u_treble                 ; treble_eq          ; work         ;
+;    |gain_controller:u_control|   ; 108 (108)           ; 89 (89)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|gain_controller:u_control                               ; gain_controller    ; work         ;
+;    |reset_sync:u_reset_audio|    ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|reset_sync:u_reset_audio                                ; reset_sync         ; work         ;
+;    |reset_sync:u_reset_sys|      ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|reset_sync:u_reset_sys                                  ; reset_sync         ; work         ;
+;    |sync_bus_2ff:u_lock_sync|    ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|sync_bus_2ff:u_lock_sync                                ; sync_bus_2ff       ; work         ;
+;    |sync_bus_2ff:u_overrun_sync| ; 0 (0)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|sync_bus_2ff:u_overrun_sync                             ; sync_bus_2ff       ; work         ;
+;    |sync_bus_2ff:u_ready_sync|   ; 1 (1)               ; 2 (2)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|sync_bus_2ff:u_ready_sync                               ; sync_bus_2ff       ; work         ;
+;    |sync_bus_2ff:u_sw_sync|      ; 2 (2)               ; 4 (4)                     ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|sync_bus_2ff:u_sw_sync                                  ; sync_bus_2ff       ; work         ;
+;    |wm8731_config_lab2:u_cfg|    ; 81 (42)             ; 62 (24)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|wm8731_config_lab2:u_cfg                                ; wm8731_config_lab2 ; work         ;
+;       |i2c_master_write:u_i2c|   ; 39 (39)             ; 38 (38)                   ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c         ; i2c_master_write   ; work         ;
+;    |wm8731_stereo_i2s:u_serial|  ; 68 (68)             ; 108 (108)                 ; 0                 ; 0          ; 0    ; 0            ; |lab3_top|wm8731_stereo_i2s:u_serial                              ; wm8731_stereo_i2s  ; work         ;
++----------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+-------------------------------------------------------------------+--------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++-------------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary    ;
++-----------------------------------+-------------+
+; Statistic                         ; Number Used ;
++-----------------------------------+-------------+
+; Two Independent 18x18             ; 14          ;
+; Sum of two 18x18                  ; 7           ;
+; Total number of DSP blocks        ; 21          ;
+;                                   ;             ;
+; Fixed Point Signed Multiplier     ; 4           ;
+; Fixed Point Unsigned Multiplier   ; 10          ;
+; Fixed Point Mixed Sign Multiplier ; 14          ;
++-----------------------------------+-------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------+
+; State Machine - |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|st ;
++-----------+-----------+----------+-------------------------------------------------+
+; Name      ; st.S_IDLE ; st.S_OUT ; st.S_MAC                                        ;
++-----------+-----------+----------+-------------------------------------------------+
+; st.S_IDLE ; 0         ; 0        ; 0                                               ;
+; st.S_MAC  ; 1         ; 0        ; 1                                               ;
+; st.S_OUT  ; 1         ; 1        ; 0                                               ;
++-----------+-----------+----------+-------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++--------------------------------------------------------------------------------------+
+; State Machine - |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|st ;
++-----------+-----------+----------+---------------------------------------------------+
+; Name      ; st.S_IDLE ; st.S_OUT ; st.S_MAC                                          ;
++-----------+-----------+----------+---------------------------------------------------+
+; st.S_IDLE ; 0         ; 0        ; 0                                                 ;
+; st.S_MAC  ; 1         ; 0        ; 1                                                 ;
+; st.S_OUT  ; 1         ; 1        ; 0                                                 ;
++-----------+-----------+----------+---------------------------------------------------+
+
+
+Encoding Type:  One-Hot
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state                                                                                                                ;
++--------------------+--------------------+-------------------+-------------------+------------------+-------------------+------------------+----------------+---------------+-------------------+
+; Name               ; state.ST_STOP_HIGH ; state.ST_STOP_LOW ; state.ST_ACK_HIGH ; state.ST_ACK_LOW ; state.ST_BIT_HIGH ; state.ST_BIT_LOW ; state.ST_START ; state.ST_IDLE ; state.ST_STOP_REL ;
++--------------------+--------------------+-------------------+-------------------+------------------+-------------------+------------------+----------------+---------------+-------------------+
+; state.ST_IDLE      ; 0                  ; 0                 ; 0                 ; 0                ; 0                 ; 0                ; 0              ; 0             ; 0                 ;
+; state.ST_START     ; 0                  ; 0                 ; 0                 ; 0                ; 0                 ; 0                ; 1              ; 1             ; 0                 ;
+; state.ST_BIT_LOW   ; 0                  ; 0                 ; 0                 ; 0                ; 0                 ; 1                ; 0              ; 1             ; 0                 ;
+; state.ST_BIT_HIGH  ; 0                  ; 0                 ; 0                 ; 0                ; 1                 ; 0                ; 0              ; 1             ; 0                 ;
+; state.ST_ACK_LOW   ; 0                  ; 0                 ; 0                 ; 1                ; 0                 ; 0                ; 0              ; 1             ; 0                 ;
+; state.ST_ACK_HIGH  ; 0                  ; 0                 ; 1                 ; 0                ; 0                 ; 0                ; 0              ; 1             ; 0                 ;
+; state.ST_STOP_LOW  ; 0                  ; 1                 ; 0                 ; 0                ; 0                 ; 0                ; 0              ; 1             ; 0                 ;
+; state.ST_STOP_HIGH ; 1                  ; 0                 ; 0                 ; 0                ; 0                 ; 0                ; 0              ; 1             ; 0                 ;
+; state.ST_STOP_REL  ; 0                  ; 0                 ; 0                 ; 0                ; 0                 ; 0                ; 0              ; 1             ; 1                 ;
++--------------------+--------------------+-------------------+-------------------+------------------+-------------------+------------------+----------------+---------------+-------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                                                                                          ;
++---------------------------------------------------------------------------+---------------------------------------------------------------------------------+
+; Register name                                                             ; Reason for Removal                                                              ;
++---------------------------------------------------------------------------+---------------------------------------------------------------------------------+
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[0..4]                          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x2[0..4]                          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[5,27]                 ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[27..31]               ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[5,27]                      ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[27..31]                    ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x0[0..4]            ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x1[0..4]            ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x2[0..4]            ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb0[28..31]         ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[26,27]          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb2[24,27..31]      ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[26,27]          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca2[27..31]         ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x0[0..4]          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x1[0..4]          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x2[0..4]          ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[28..31]       ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[24..27]       ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb2[8,22,27..31]  ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[24..27]       ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[27..31]       ; Stuck at GND due to stuck port data_in                                          ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|dev_addr_latched[0,2,5,6] ; Stuck at GND due to stuck port data_in                                          ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|reg_addr_latched[4..6]    ; Stuck at GND due to stuck port data_in                                          ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|reg_data_latched[7,8]     ; Stuck at GND due to stuck port data_in                                          ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][17]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][16]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][15]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][14]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][13]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][12]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][11]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][10]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][9]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][8]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][7]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][6]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][5]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][4]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][3]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][2]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][1]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_ll_pl[0][0]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][0]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][0]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][1]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][1]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][2]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][2]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][3]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][3]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][4]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][4]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][5]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][5]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][6]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][6]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][7]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][7]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][8]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][8]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][9]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][9]            ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][10]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][10]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][11]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][11]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][12]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][12]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][13]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][13]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][14]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][14]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][15]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][15]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][16]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][16]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][17]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][17]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][18]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][18]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][19]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][19]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][20]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][20]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][21]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][21]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][22]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][22]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][23]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][23]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][24]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][24]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][25]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][25]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][26]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][26]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][27]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][27]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][28]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][28]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][29]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][29]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][30]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][30]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_lh_pl[0][31]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~mult_hl_pl[0][31]           ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~add_lh_hlmac_pl[0][33]      ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~add_lh_hlmac_pl[0][34]      ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~add_lh_hlmac_pl[0][35]      ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~add_lh_hlmac_pl[0][36]      ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|Mult3~add_lh_hlmac_pl[0][37]      ; Lost fanout                                                                     ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[26]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[28]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[28]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[29]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[29]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[30]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[30]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[31]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[28..30]                        ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|x1[31]                      ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x2[28..30]                        ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|x2[31]                      ;
+; equalizer_chain:u_eq|treble_eq:u_treble|product0[62]                      ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|product0[63]                ;
+; equalizer_chain:u_eq|treble_eq:u_treble|product2[62]                      ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|product2[63]                ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[22]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[23]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[19]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_products[21]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[8]                    ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_products[20]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[15]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_products[18]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[6]                    ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_products[7]              ;
+; equalizer_chain:u_eq|treble_eq:u_treble|feedforward[65]                   ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|feedforward[66]             ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[26,28..30]                 ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[31]                  ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[22]                        ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[23]                  ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[19]                        ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[21]                  ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[8]                         ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[20]                  ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[15]                        ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[18]                  ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[6]                         ; Merged with equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[7]                   ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[31]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[31]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[30]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[30]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[29]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[29]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[28]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[28]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[27]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[27]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[26]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[26]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[25]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[25]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[24]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[24]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[23]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[23]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[22]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[22]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[21]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[21]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[20]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[20]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[19]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[19]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[18]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[18]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[17]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[17]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[16]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[16]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[15]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[15]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[14]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[14]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[13]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[13]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[12]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[12]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[11]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[11]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[10]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[10]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[9]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[9]         ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[8]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[8]         ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[7]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[7]         ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[6]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[6]         ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[5]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[5]         ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y_out[4]            ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[4]         ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[31]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[31]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[30]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[30]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[29]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[29]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[28]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[28]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[27]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[27]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[26]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[26]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[25]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[25]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[24]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[24]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[23]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[23]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[22]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[22]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[21]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[21]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[20]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[20]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[19]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[19]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[18]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[18]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[17]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[17]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[16]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[16]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[15]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[15]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[14]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[14]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[13]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[13]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[12]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[12]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[11]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[11]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[10]         ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[10]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[9]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[9]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[8]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[8]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[7]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[7]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[6]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[6]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[5]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[5]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y_out[4]          ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[4]       ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|reg_data_latched[6]       ; Merged with wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|reg_data_latched[5] ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|dev_addr_latched[3,4]     ; Merged with wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|dev_addr_latched[1] ;
+; tx_pending_data[40]                                                       ; Merged with tx_pending_data[16]                                                 ;
+; tx_pending_data[41]                                                       ; Merged with tx_pending_data[17]                                                 ;
+; tx_pending_data[42]                                                       ; Merged with tx_pending_data[18]                                                 ;
+; tx_pending_data[43]                                                       ; Merged with tx_pending_data[19]                                                 ;
+; tx_pending_data[44]                                                       ; Merged with tx_pending_data[20]                                                 ;
+; tx_pending_data[45]                                                       ; Merged with tx_pending_data[21]                                                 ;
+; tx_pending_data[46]                                                       ; Merged with tx_pending_data[22]                                                 ;
+; tx_pending_data[47]                                                       ; Merged with tx_pending_data[23]                                                 ;
+; tx_pending_data[8]                                                        ; Merged with tx_pending_data[32]                                                 ;
+; tx_pending_data[9]                                                        ; Merged with tx_pending_data[33]                                                 ;
+; tx_pending_data[34]                                                       ; Merged with tx_pending_data[10]                                                 ;
+; tx_pending_data[35]                                                       ; Merged with tx_pending_data[11]                                                 ;
+; tx_pending_data[36]                                                       ; Merged with tx_pending_data[12]                                                 ;
+; tx_pending_data[37]                                                       ; Merged with tx_pending_data[13]                                                 ;
+; tx_pending_data[38]                                                       ; Merged with tx_pending_data[14]                                                 ;
+; tx_pending_data[39]                                                       ; Merged with tx_pending_data[15]                                                 ;
+; tx_pending_data[24]                                                       ; Merged with tx_pending_data[0]                                                  ;
+; tx_pending_data[25]                                                       ; Merged with tx_pending_data[1]                                                  ;
+; tx_pending_data[2]                                                        ; Merged with tx_pending_data[26]                                                 ;
+; tx_pending_data[3]                                                        ; Merged with tx_pending_data[27]                                                 ;
+; tx_pending_data[4]                                                        ; Merged with tx_pending_data[28]                                                 ;
+; tx_pending_data[5]                                                        ; Merged with tx_pending_data[29]                                                 ;
+; tx_pending_data[6]                                                        ; Merged with tx_pending_data[30]                                                 ;
+; tx_pending_data[7]                                                        ; Merged with tx_pending_data[31]                                                 ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[0]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[0]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[1]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[17]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[1,17]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[17]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca2[16]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[3]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[3]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[3]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[5]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[16]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[5,16]           ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[16]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[8]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[8]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x0[29..31]          ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x0[28]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x1[29..31]          ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x1[28]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x2[29..31]          ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x2[28]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[28..31]         ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[19]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca2[26]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[19]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[19,28..31]      ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[19]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb2[25,26]          ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[19]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb0[25,26]          ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb0[24]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[25]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[25]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb2[11]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[0]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[20]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[1]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb2[15,18..20]    ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[18]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[18,22..26]    ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[17]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x0[29..31]        ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x0[28]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x1[29..31]        ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x1[28]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x2[29..31]        ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|x2[28]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[23]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[22]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[22]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[22]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[22]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[23]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[23]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[23]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[29..31]       ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[28]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[24..26]       ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[28]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[28..31]       ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[28]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb2[23..26]       ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[28]     ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca2[13]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[2]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[2]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[2]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[4]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[4]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[6]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[6]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[7]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[7]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[9]              ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[9]        ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[10]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[10]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca2[10]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[11]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[11]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[11]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[12]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[12]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[13]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[13]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb2[20]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[13]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[14]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[14]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[15]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[15]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[18]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[18]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb2[18]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb0[20]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[20]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[20]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[21]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[21]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[22]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[22]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb0[23]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[23]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[23]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[23]       ;
+; equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|cb1[24]             ; Merged with equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|ca1[24]       ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[4]            ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[19]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[4]            ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[5]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[9]            ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[4]      ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[6]            ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[16]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[6]            ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[17]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[10]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[21]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb1[21]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca1[21]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[15]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|ca2[20]     ;
+; equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[21]           ; Merged with equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|cb0[16]     ;
+; cdc_mailbox:u_tx_mailbox|src_overrun                                      ; Stuck at GND due to stuck port clock_enable                                     ;
+; cdc_mailbox:u_rx_mailbox|src_overrun                                      ; Stuck at GND due to stuck port clock_enable                                     ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state~13                  ; Lost fanout                                                                     ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state~14                  ; Lost fanout                                                                     ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state~15                  ; Lost fanout                                                                     ;
+; Total Number of Removed Registers = 412                                   ;                                                                                 ;
++---------------------------------------------------------------------------+---------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                              ;
++---------------------------------------------------------+---------------------------+----------------------------------------------------+
+; Register name                                           ; Reason for Removal        ; Registers Removed due to This Register             ;
++---------------------------------------------------------+---------------------------+----------------------------------------------------+
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[4]           ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|x2[4]      ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[3]           ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|x2[3]      ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[2]           ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|x2[2]      ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[1]           ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|x2[1]      ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|x1[0]           ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|x2[0]      ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[27] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[27] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a1_products[5]  ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a1_sum[5]  ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[31] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[31] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[30] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[30] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[29] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[29] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[28] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[28] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
+; equalizer_chain:u_eq|treble_eq:u_treble|a2_products[27] ; Stuck at GND              ; equalizer_chain:u_eq|treble_eq:u_treble|a2_sum[27] ;
+;                                                         ; due to stuck port data_in ;                                                    ;
++---------------------------------------------------------+---------------------------+----------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 1778  ;
+; Number of registers using Synchronous Clear  ; 367   ;
+; Number of registers using Synchronous Load   ; 168   ;
+; Number of registers using Asynchronous Clear ; 1778  ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 1583  ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++------------------------------------------------------------------------+
+; Inverted Register Statistics                                           ;
++--------------------------------------------------------------+---------+
+; Inverted Register                                            ; Fan out ;
++--------------------------------------------------------------+---------+
+; sync_bus_2ff:u_sw_sync|sync_out[0]                           ; 5       ;
+; sync_bus_2ff:u_sw_sync|sync_out[1]                           ; 5       ;
+; gain_controller:u_control|gain_bass[2]                       ; 5       ;
+; gain_controller:u_control|gain_treble[2]                     ; 5       ;
+; gain_controller:u_control|gain_mid[2]                        ; 5       ;
+; wm8731_stereo_i2s:u_serial|channel                           ; 19      ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|scl          ; 2       ;
+; gain_controller:u_control|sw_sync[1]                         ; 3       ;
+; gain_controller:u_control|sw_sync[0]                         ; 3       ;
+; sync_bus_2ff:u_sw_sync|sync_ff1[0]                           ; 1       ;
+; sync_bus_2ff:u_sw_sync|sync_ff1[1]                           ; 1       ;
+; wm8731_stereo_i2s:u_serial|slot_pos[4]                       ; 12      ;
+; wm8731_stereo_i2s:u_serial|slot_pos[3]                       ; 17      ;
+; wm8731_stereo_i2s:u_serial|slot_pos[2]                       ; 21      ;
+; wm8731_stereo_i2s:u_serial|slot_pos[1]                       ; 23      ;
+; wm8731_stereo_i2s:u_serial|slot_pos[0]                       ; 21      ;
+; gain_controller:u_control|sw_meta[1]                         ; 1       ;
+; gain_controller:u_control|key_stable[1]                      ; 3       ;
+; gain_controller:u_control|key_sync[1]                        ; 3       ;
+; gain_controller:u_control|sw_meta[0]                         ; 1       ;
+; gain_controller:u_control|key_stable[2]                      ; 3       ;
+; gain_controller:u_control|key_sync[2]                        ; 3       ;
+; gain_controller:u_control|key_stable[3]                      ; 3       ;
+; gain_controller:u_control|key_sync[3]                        ; 3       ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|bit_index[2] ; 4       ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|bit_index[1] ; 6       ;
+; wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|bit_index[0] ; 8       ;
+; gain_controller:u_control|key_meta[1]                        ; 1       ;
+; gain_controller:u_control|key_meta[2]                        ; 1       ;
+; gain_controller:u_control|key_meta[3]                        ; 1       ;
+; equalizer_chain:u_eq|treble_sel[2]                           ; 100     ;
+; equalizer_chain:u_eq|mid_sel[2]                              ; 77      ;
+; equalizer_chain:u_eq|bass_sel[2]                             ; 73      ;
+; Total number of inverted registers = 33                      ;         ;
++--------------------------------------------------------------+---------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                          ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|byte_index[0]   ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 0 LEs                ; 16 LEs                 ; Yes        ; |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|div_count[6]    ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |lab3_top|gain_controller:u_control|debounce_key[1].count[8]              ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |lab3_top|gain_controller:u_control|debounce_key[2].count[11]             ;
+; 3:1                ; 20 bits   ; 40 LEs        ; 0 LEs                ; 40 LEs                 ; Yes        ; |lab3_top|gain_controller:u_control|debounce_key[3].count[8]              ;
+; 3:1                ; 48 bits   ; 96 LEs        ; 0 LEs                ; 96 LEs                 ; Yes        ; |lab3_top|tx_audio_right[0]                                               ;
+; 3:1                ; 23 bits   ; 46 LEs        ; 23 LEs               ; 23 LEs                 ; Yes        ; |lab3_top|equalizer_chain:u_eq|treble_eq:u_treble|sample_out[5]           ;
+; 3:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |lab3_top|equalizer_chain:u_eq|treble_eq:u_treble|y1[3]                   ;
+; 3:1                ; 30 bits   ; 60 LEs        ; 30 LEs               ; 30 LEs                 ; Yes        ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|y1[16]    ;
+; 3:1                ; 23 bits   ; 46 LEs        ; 23 LEs               ; 23 LEs                 ; Yes        ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|x0[25]    ;
+; 3:1                ; 30 bits   ; 60 LEs        ; 30 LEs               ; 30 LEs                 ; Yes        ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|y1[26]  ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|idx[0]    ;
+; 4:1                ; 72 bits   ; 144 LEs       ; 0 LEs                ; 144 LEs                ; Yes        ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|acc[2]    ;
+; 4:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|idx[1]  ;
+; 4:1                ; 72 bits   ; 144 LEs       ; 0 LEs                ; 144 LEs                ; Yes        ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|acc[49] ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|bit_index[1]    ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |lab3_top|wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c|state           ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |lab3_top|Mux0                                                            ;
+; 3:1                ; 23 bits   ; 46 LEs        ; 46 LEs               ; 0 LEs                  ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|sample_out[18]                ;
+; 5:1                ; 12 bits   ; 36 LEs        ; 24 LEs               ; 12 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|Mux58     ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|Mux2      ;
+; 8:1                ; 5 bits    ; 25 LEs        ; 10 LEs               ; 15 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|Mux27     ;
+; 8:1                ; 11 bits   ; 55 LEs        ; 22 LEs               ; 33 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|Mux48     ;
+; 8:1                ; 23 bits   ; 115 LEs       ; 69 LEs               ; 46 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad|Mux24     ;
+; 5:1                ; 4 bits    ; 12 LEs        ; 8 LEs                ; 4 LEs                  ; No         ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|Mux3    ;
+; 8:1                ; 5 bits    ; 25 LEs        ; 10 LEs               ; 15 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|Mux27   ;
+; 8:1                ; 29 bits   ; 145 LEs       ; 87 LEs               ; 58 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|Mux23   ;
+; 6:1                ; 11 bits   ; 44 LEs        ; 33 LEs               ; 11 LEs                 ; No         ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|Mux44   ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; No         ; |lab3_top|equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad|Mux52   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+---------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------+
+; Source assignments for reset_sync:u_reset_sys                       ;
++-----------------------------+------------------------+------+-------+
+; Assignment                  ; Value                  ; From ; To    ;
++-----------------------------+------------------------+------+-------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ff[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ff[1] ;
++-----------------------------+------------------------+------+-------+
+
+
++---------------------------------------------------------------------+
+; Source assignments for reset_sync:u_reset_audio                     ;
++-----------------------------+------------------------+------+-------+
+; Assignment                  ; Value                  ; From ; To    ;
++-----------------------------+------------------------+------+-------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ff[0] ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ff[1] ;
++-----------------------------+------------------------+------+-------+
+
+
++------------------------------------------------------------------------+
+; Source assignments for cdc_mailbox:u_rx_mailbox                        ;
++-----------------------------+------------------------+------+----------+
+; Assignment                  ; Value                  ; From ; To       ;
++-----------------------------+------------------------+------+----------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ack_meta ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; req_meta ;
++-----------------------------+------------------------+------+----------+
+
+
++------------------------------------------------------------------------+
+; Source assignments for cdc_mailbox:u_tx_mailbox                        ;
++-----------------------------+------------------------+------+----------+
+; Assignment                  ; Value                  ; From ; To       ;
++-----------------------------+------------------------+------+----------+
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; ack_meta ;
+; SYNCHRONIZER_IDENTIFICATION ; FORCED IF ASYNCHRONOUS ; -    ; req_meta ;
++-----------------------------+------------------------+------+----------+
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: Top-level Entity: |lab3_top ;
++-----------------+---------+----------------------------------------------+
+; Parameter Name  ; Value   ; Type                                         ;
++-----------------+---------+----------------------------------------------+
+; DEBOUNCE_CYCLES ; 1000000 ; Signed Integer                               ;
++-----------------+---------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: audio_pll:u_audio_pll|altera_pll:u_pll ;
++--------------------------------------+------------------------+---------------------+
+; Parameter Name                       ; Value                  ; Type                ;
++--------------------------------------+------------------------+---------------------+
+; reference_clock_frequency            ; 50.0 MHz               ; String              ;
+; fractional_vco_multiplier            ; true                   ; String              ;
+; pll_type                             ; General                ; String              ;
+; pll_subtype                          ; General                ; String              ;
+; number_of_clocks                     ; 1                      ; Signed Integer      ;
+; operation_mode                       ; direct                 ; String              ;
+; deserialization_factor               ; 4                      ; Signed Integer      ;
+; data_rate                            ; 0                      ; Signed Integer      ;
+; sim_additional_refclk_cycles_to_lock ; 0                      ; Signed Integer      ;
+; output_clock_frequency0              ; 12.288000 MHz          ; String              ;
+; phase_shift0                         ; 0 ps                   ; String              ;
+; duty_cycle0                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency1              ; 0 ps                   ; String              ;
+; phase_shift1                         ; 0 ps                   ; String              ;
+; duty_cycle1                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency2              ; 0 ps                   ; String              ;
+; phase_shift2                         ; 0 ps                   ; String              ;
+; duty_cycle2                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency3              ; 0 ps                   ; String              ;
+; phase_shift3                         ; 0 ps                   ; String              ;
+; duty_cycle3                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency4              ; 0 ps                   ; String              ;
+; phase_shift4                         ; 0 ps                   ; String              ;
+; duty_cycle4                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency5              ; 0 ps                   ; String              ;
+; phase_shift5                         ; 0 ps                   ; String              ;
+; duty_cycle5                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency6              ; 0 ps                   ; String              ;
+; phase_shift6                         ; 0 ps                   ; String              ;
+; duty_cycle6                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency7              ; 0 ps                   ; String              ;
+; phase_shift7                         ; 0 ps                   ; String              ;
+; duty_cycle7                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency8              ; 0 ps                   ; String              ;
+; phase_shift8                         ; 0 ps                   ; String              ;
+; duty_cycle8                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency9              ; 0 ps                   ; String              ;
+; phase_shift9                         ; 0 ps                   ; String              ;
+; duty_cycle9                          ; 50                     ; Signed Integer      ;
+; output_clock_frequency10             ; 0 ps                   ; String              ;
+; phase_shift10                        ; 0 ps                   ; String              ;
+; duty_cycle10                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency11             ; 0 ps                   ; String              ;
+; phase_shift11                        ; 0 ps                   ; String              ;
+; duty_cycle11                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency12             ; 0 ps                   ; String              ;
+; phase_shift12                        ; 0 ps                   ; String              ;
+; duty_cycle12                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency13             ; 0 ps                   ; String              ;
+; phase_shift13                        ; 0 ps                   ; String              ;
+; duty_cycle13                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency14             ; 0 ps                   ; String              ;
+; phase_shift14                        ; 0 ps                   ; String              ;
+; duty_cycle14                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency15             ; 0 ps                   ; String              ;
+; phase_shift15                        ; 0 ps                   ; String              ;
+; duty_cycle15                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency16             ; 0 ps                   ; String              ;
+; phase_shift16                        ; 0 ps                   ; String              ;
+; duty_cycle16                         ; 50                     ; Signed Integer      ;
+; output_clock_frequency17             ; 0 ps                   ; String              ;
+; phase_shift17                        ; 0 ps                   ; String              ;
+; duty_cycle17                         ; 50                     ; Signed Integer      ;
+; clock_name_0                         ;                        ; String              ;
+; clock_name_1                         ;                        ; String              ;
+; clock_name_2                         ;                        ; String              ;
+; clock_name_3                         ;                        ; String              ;
+; clock_name_4                         ;                        ; String              ;
+; clock_name_5                         ;                        ; String              ;
+; clock_name_6                         ;                        ; String              ;
+; clock_name_7                         ;                        ; String              ;
+; clock_name_8                         ;                        ; String              ;
+; clock_name_global_0                  ; false                  ; String              ;
+; clock_name_global_1                  ; false                  ; String              ;
+; clock_name_global_2                  ; false                  ; String              ;
+; clock_name_global_3                  ; false                  ; String              ;
+; clock_name_global_4                  ; false                  ; String              ;
+; clock_name_global_5                  ; false                  ; String              ;
+; clock_name_global_6                  ; false                  ; String              ;
+; clock_name_global_7                  ; false                  ; String              ;
+; clock_name_global_8                  ; false                  ; String              ;
+; m_cnt_hi_div                         ; 1                      ; Signed Integer      ;
+; m_cnt_lo_div                         ; 1                      ; Signed Integer      ;
+; m_cnt_bypass_en                      ; false                  ; String              ;
+; m_cnt_odd_div_duty_en                ; false                  ; String              ;
+; n_cnt_hi_div                         ; 1                      ; Signed Integer      ;
+; n_cnt_lo_div                         ; 1                      ; Signed Integer      ;
+; n_cnt_bypass_en                      ; false                  ; String              ;
+; n_cnt_odd_div_duty_en                ; false                  ; String              ;
+; c_cnt_hi_div0                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div0                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en0                     ; false                  ; String              ;
+; c_cnt_in_src0                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en0               ; false                  ; String              ;
+; c_cnt_prst0                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst0                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div1                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div1                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en1                     ; false                  ; String              ;
+; c_cnt_in_src1                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en1               ; false                  ; String              ;
+; c_cnt_prst1                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst1                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div2                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div2                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en2                     ; false                  ; String              ;
+; c_cnt_in_src2                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en2               ; false                  ; String              ;
+; c_cnt_prst2                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst2                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div3                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div3                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en3                     ; false                  ; String              ;
+; c_cnt_in_src3                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en3               ; false                  ; String              ;
+; c_cnt_prst3                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst3                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div4                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div4                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en4                     ; false                  ; String              ;
+; c_cnt_in_src4                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en4               ; false                  ; String              ;
+; c_cnt_prst4                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst4                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div5                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div5                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en5                     ; false                  ; String              ;
+; c_cnt_in_src5                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en5               ; false                  ; String              ;
+; c_cnt_prst5                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst5                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div6                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div6                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en6                     ; false                  ; String              ;
+; c_cnt_in_src6                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en6               ; false                  ; String              ;
+; c_cnt_prst6                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst6                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div7                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div7                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en7                     ; false                  ; String              ;
+; c_cnt_in_src7                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en7               ; false                  ; String              ;
+; c_cnt_prst7                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst7                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div8                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div8                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en8                     ; false                  ; String              ;
+; c_cnt_in_src8                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en8               ; false                  ; String              ;
+; c_cnt_prst8                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst8                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div9                        ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div9                        ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en9                     ; false                  ; String              ;
+; c_cnt_in_src9                        ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en9               ; false                  ; String              ;
+; c_cnt_prst9                          ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst9                   ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div10                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div10                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en10                    ; false                  ; String              ;
+; c_cnt_in_src10                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en10              ; false                  ; String              ;
+; c_cnt_prst10                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst10                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div11                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div11                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en11                    ; false                  ; String              ;
+; c_cnt_in_src11                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en11              ; false                  ; String              ;
+; c_cnt_prst11                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst11                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div12                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div12                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en12                    ; false                  ; String              ;
+; c_cnt_in_src12                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en12              ; false                  ; String              ;
+; c_cnt_prst12                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst12                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div13                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div13                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en13                    ; false                  ; String              ;
+; c_cnt_in_src13                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en13              ; false                  ; String              ;
+; c_cnt_prst13                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst13                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div14                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div14                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en14                    ; false                  ; String              ;
+; c_cnt_in_src14                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en14              ; false                  ; String              ;
+; c_cnt_prst14                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst14                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div15                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div15                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en15                    ; false                  ; String              ;
+; c_cnt_in_src15                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en15              ; false                  ; String              ;
+; c_cnt_prst15                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst15                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div16                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div16                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en16                    ; false                  ; String              ;
+; c_cnt_in_src16                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en16              ; false                  ; String              ;
+; c_cnt_prst16                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst16                  ; 0                      ; Signed Integer      ;
+; c_cnt_hi_div17                       ; 1                      ; Signed Integer      ;
+; c_cnt_lo_div17                       ; 1                      ; Signed Integer      ;
+; c_cnt_bypass_en17                    ; false                  ; String              ;
+; c_cnt_in_src17                       ; ph_mux_clk             ; String              ;
+; c_cnt_odd_div_duty_en17              ; false                  ; String              ;
+; c_cnt_prst17                         ; 1                      ; Signed Integer      ;
+; c_cnt_ph_mux_prst17                  ; 0                      ; Signed Integer      ;
+; pll_vco_div                          ; 1                      ; Signed Integer      ;
+; pll_slf_rst                          ; false                  ; String              ;
+; pll_bw_sel                           ; low                    ; String              ;
+; pll_output_clk_frequency             ; 0 MHz                  ; String              ;
+; pll_cp_current                       ; 0                      ; Signed Integer      ;
+; pll_bwctrl                           ; 0                      ; Signed Integer      ;
+; pll_fractional_division              ; 1                      ; Signed Integer      ;
+; pll_fractional_cout                  ; 24                     ; Signed Integer      ;
+; pll_dsm_out_sel                      ; 1st_order              ; String              ;
+; mimic_fbclk_type                     ; gclk                   ; String              ;
+; pll_fbclk_mux_1                      ; glb                    ; String              ;
+; pll_fbclk_mux_2                      ; fb_1                   ; String              ;
+; pll_m_cnt_in_src                     ; ph_mux_clk             ; String              ;
+; pll_vcoph_div                        ; 1                      ; Signed Integer      ;
+; refclk1_frequency                    ; 0 MHz                  ; String              ;
+; pll_clkin_0_src                      ; clk_0                  ; String              ;
+; pll_clkin_1_src                      ; clk_0                  ; String              ;
+; pll_clk_loss_sw_en                   ; false                  ; String              ;
+; pll_auto_clk_sw_en                   ; false                  ; String              ;
+; pll_manu_clk_sw_en                   ; false                  ; String              ;
+; pll_clk_sw_dly                       ; 0                      ; Signed Integer      ;
+; pll_extclk_0_cnt_src                 ; pll_extclk_cnt_src_vss ; String              ;
+; pll_extclk_1_cnt_src                 ; pll_extclk_cnt_src_vss ; String              ;
++--------------------------------------+------------------------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: sync_bus_2ff:u_lock_sync ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; WIDTH          ; 1     ; Signed Integer                               ;
+; RESET_VALUE    ; 0     ; Unsigned Binary                              ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c ;
++----------------+----------+------------------------------------------------------------------+
+; Parameter Name ; Value    ; Type                                                             ;
++----------------+----------+------------------------------------------------------------------+
+; CLK_HZ         ; 50000000 ; Signed Integer                                                   ;
+; I2C_HZ         ; 100000   ; Signed Integer                                                   ;
++----------------+----------+------------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: sync_bus_2ff:u_ready_sync ;
++----------------+-------+-----------------------------------------------+
+; Parameter Name ; Value ; Type                                          ;
++----------------+-------+-----------------------------------------------+
+; WIDTH          ; 1     ; Signed Integer                                ;
+; RESET_VALUE    ; 0     ; Unsigned Binary                               ;
++----------------+-------+-----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: sync_bus_2ff:u_sw_sync ;
++----------------+-------+--------------------------------------------+
+; Parameter Name ; Value ; Type                                       ;
++----------------+-------+--------------------------------------------+
+; WIDTH          ; 2     ; Signed Integer                             ;
+; RESET_VALUE    ; 11    ; Unsigned Binary                            ;
++----------------+-------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: gain_controller:u_control ;
++-----------------+---------+--------------------------------------------+
+; Parameter Name  ; Value   ; Type                                       ;
++-----------------+---------+--------------------------------------------+
+; DEBOUNCE_CYCLES ; 1000000 ; Signed Integer                             ;
++-----------------+---------+--------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cdc_mailbox:u_rx_mailbox ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; WIDTH          ; 48    ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: cdc_mailbox:u_tx_mailbox ;
++----------------+-------+----------------------------------------------+
+; Parameter Name ; Value ; Type                                         ;
++----------------+-------+----------------------------------------------+
+; WIDTH          ; 48    ; Signed Integer                               ;
++----------------+-------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: sync_bus_2ff:u_overrun_sync ;
++----------------+-------+-------------------------------------------------+
+; Parameter Name ; Value ; Type                                            ;
++----------------+-------+-------------------------------------------------+
+; WIDTH          ; 1     ; Signed Integer                                  ;
+; RESET_VALUE    ; 0     ; Unsigned Binary                                 ;
++----------------+-------+-------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "equalizer_chain:u_eq|mid_eq:u_mid|biquad_df1:u_biquad"                                     ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; x_in[4..0]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b0[31..28]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b1[31..28]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b1[27..26]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b1[19]      ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b2[26..25]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b2[31..27]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b2[24]      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a1[31..28]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; a1[27..26]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a1[19]      ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; a2[31..27]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a2[26]      ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; y_out[3..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad"                                   ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; x_in[4..0]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b0[31..28]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b1[31..28]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b1[27..24]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b2[26..23]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; b2[31..27]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b2[22]      ; Input  ; Info     ; Stuck at GND                                                                        ;
+; b2[8]       ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a1[31..28]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; a1[27..24]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; a2[26..24]  ; Input  ; Info     ; Stuck at VCC                                                                        ;
+; a2[31..27]  ; Input  ; Info     ; Stuck at GND                                                                        ;
+; y_out[3..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "equalizer_chain:u_eq"                                                               ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; Port ; Type   ; Severity ; Details                                                                             ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+; busy ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "cdc_mailbox:u_rx_mailbox"                                                                      ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                             ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+; dst_data[23..0] ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-----------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; Port Connectivity Checks: "wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c" ;
++----------------+-------+----------+-----------------------------------------+
+; Port           ; Type  ; Severity ; Details                                 ;
++----------------+-------+----------+-----------------------------------------+
+; dev_addr[4..3] ; Input ; Info     ; Stuck at VCC                            ;
+; dev_addr[6..5] ; Input ; Info     ; Stuck at GND                            ;
+; dev_addr[2]    ; Input ; Info     ; Stuck at GND                            ;
+; dev_addr[1]    ; Input ; Info     ; Stuck at VCC                            ;
+; dev_addr[0]    ; Input ; Info     ; Stuck at GND                            ;
+; reg_addr[6..4] ; Input ; Info     ; Stuck at GND                            ;
+; reg_data[8..7] ; Input ; Info     ; Stuck at GND                            ;
++----------------+-------+----------+-----------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "audio_pll:u_audio_pll|altera_pll:u_pll"                                                                                                                   ;
++-------------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; Port              ; Type   ; Severity ; Details                                                                                                                                      ;
++-------------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; fboutclk          ; Output ; Info     ; Explicitly unconnected                                                                                                                       ;
+; fbclk             ; Input  ; Info     ; Stuck at GND                                                                                                                                 ;
+; refclk1           ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; phase_en          ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; updn              ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; num_phase_shifts  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; scanclk           ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; cntsel            ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; reconfig_to_pll   ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; extswitch         ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; adjpllin          ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; cclk              ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; phase_done        ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; reconfig_from_pll ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; activeclk         ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; clkbad            ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; phout             ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; lvds_clk          ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; loaden            ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; extclk_out        ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; cascade_out       ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; zdbfbclk          ; Bidir  ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
++-------------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 1778                        ;
+;     CLR               ; 121                         ;
+;     CLR SCLR          ; 74                          ;
+;     ENA CLR           ; 1122                        ;
+;     ENA CLR SCLR      ; 293                         ;
+;     ENA CLR SLD       ; 168                         ;
+; arriav_io_obuf        ; 1                           ;
+; arriav_lcell_comb     ; 1889                        ;
+;     arith             ; 764                         ;
+;         1 data inputs ; 292                         ;
+;         2 data inputs ; 324                         ;
+;         3 data inputs ; 4                           ;
+;         5 data inputs ; 144                         ;
+;     extend            ; 6                           ;
+;         7 data inputs ; 6                           ;
+;     normal            ; 918                         ;
+;         1 data inputs ; 47                          ;
+;         2 data inputs ; 70                          ;
+;         3 data inputs ; 128                         ;
+;         4 data inputs ; 293                         ;
+;         5 data inputs ; 78                          ;
+;         6 data inputs ; 302                         ;
+;     shared            ; 201                         ;
+;         0 data inputs ; 1                           ;
+;         2 data inputs ; 134                         ;
+;         3 data inputs ; 66                          ;
+; arriav_mac            ; 21                          ;
+; boundary_port         ; 33                          ;
+; generic_pll           ; 1                           ;
+;                       ;                             ;
+; Max LUT depth         ; 12.80                       ;
+; Average LUT depth     ; 4.72                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:02     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  7 22:36:07 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off lab3_top -c lab3_top
+Info (20032): Parallel compilation is enabled and will use up to 2 processors
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/cdc_mailbox.sv
+    Info (12023): Found entity 1: cdc_mailbox File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/cdc_mailbox.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/reset_sync.sv
+    Info (12023): Found entity 1: reset_sync File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/reset_sync.sv Line: 2
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv
+    Info (12023): Found entity 1: wm8731_config_lab2 File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_stereo_i2s.sv
+    Info (12023): Found entity 1: wm8731_stereo_i2s File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_stereo_i2s.sv Line: 5
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv
+    Info (12023): Found entity 1: bass_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/biquad_df1.sv
+    Info (12023): Found entity 1: biquad_df1 File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/biquad_df1.sv Line: 18
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/mid_eq.sv
+    Info (12023): Found entity 1: mid_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/mid_eq.sv Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v
+    Info (12023): Found entity 1: audio_pll File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv
+    Info (12023): Found entity 1: i2c_master_write File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/sync_bus_2ff.sv
+    Info (12023): Found entity 1: sync_bus_2ff File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/sync_bus_2ff.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv
+    Info (12023): Found entity 1: equalizer_chain File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv
+    Info (12023): Found entity 1: lab3_top File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv
+    Info (12023): Found entity 1: gain_controller File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /users/mr tung/documents/codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/treble_eq.sv
+    Info (12023): Found entity 1: treble_eq File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/treble_eq.sv Line: 3
+Info (12127): Elaborating entity "lab3_top" for the top level hierarchy
+Info (12128): Elaborating entity "audio_pll" for hierarchy "audio_pll:u_audio_pll" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 35
+Info (12128): Elaborating entity "altera_pll" for hierarchy "audio_pll:u_audio_pll|altera_pll:u_pll" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v Line: 29
+Info (10008): Verilog HDL or VHDL information: EDA Netlist Writer cannot regroup multidimensional array "wire_to_nowhere_64" into its bus
+Info (12130): Elaborated megafunction instantiation "audio_pll:u_audio_pll|altera_pll:u_pll" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v Line: 29
+Info (12133): Instantiated megafunction "audio_pll:u_audio_pll|altera_pll:u_pll" with the following parameter: File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/audio_pll.v Line: 29
+    Info (12134): Parameter "fractional_vco_multiplier" = "true"
+    Info (12134): Parameter "reference_clock_frequency" = "50.0 MHz"
+    Info (12134): Parameter "operation_mode" = "direct"
+    Info (12134): Parameter "number_of_clocks" = "1"
+    Info (12134): Parameter "output_clock_frequency0" = "12.288000 MHz"
+    Info (12134): Parameter "phase_shift0" = "0 ps"
+    Info (12134): Parameter "duty_cycle0" = "50"
+Info (12128): Elaborating entity "sync_bus_2ff" for hierarchy "sync_bus_2ff:u_lock_sync" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 38
+Info (12128): Elaborating entity "reset_sync" for hierarchy "reset_sync:u_reset_sys" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 41
+Info (12128): Elaborating entity "wm8731_config_lab2" for hierarchy "wm8731_config_lab2:u_cfg" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 45
+Info (12128): Elaborating entity "i2c_master_write" for hierarchy "wm8731_config_lab2:u_cfg|i2c_master_write:u_i2c" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/audio/wm8731_config_lab2.sv Line: 40
+Info (10264): Verilog HDL Case Statement information at i2c_master_write.sv(91): all case item expressions in this case statement are onehot File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/common/i2c_master_write.sv Line: 91
+Info (12128): Elaborating entity "sync_bus_2ff" for hierarchy "sync_bus_2ff:u_sw_sync" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 49
+Info (12128): Elaborating entity "gain_controller" for hierarchy "gain_controller:u_control" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 52
+Warning (10230): Verilog HDL assignment warning at gain_controller.sv(16): truncated value with size 32 to match size of target (20) File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/treble_control/gain_controller.sv Line: 16
+Info (12128): Elaborating entity "wm8731_stereo_i2s" for hierarchy "wm8731_stereo_i2s:u_serial" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 58
+Info (12128): Elaborating entity "cdc_mailbox" for hierarchy "cdc_mailbox:u_rx_mailbox" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 63
+Info (12128): Elaborating entity "equalizer_chain" for hierarchy "equalizer_chain:u_eq" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 67
+Info (12128): Elaborating entity "bass_eq" for hierarchy "equalizer_chain:u_eq|bass_eq:u_bass" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv Line: 21
+Info (12128): Elaborating entity "biquad_df1" for hierarchy "equalizer_chain:u_eq|bass_eq:u_bass|biquad_df1:u_biquad" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/bass_mid/bass_eq.sv Line: 41
+Info (12128): Elaborating entity "mid_eq" for hierarchy "equalizer_chain:u_eq|mid_eq:u_mid" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv Line: 24
+Info (12128): Elaborating entity "treble_eq" for hierarchy "equalizer_chain:u_eq|treble_eq:u_treble" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/equalizer_chain.sv Line: 27
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 90 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 7 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 8 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/MR TUNG/Documents/Codex/2026-12-07/t-i-l-leader-ki-m-2/work/dsp_fpga_lab3/rtl/top/lab3_top.sv Line: 8
+Info (21057): Implemented 2877 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 16 input pins
+    Info (21059): Implemented 16 output pins
+    Info (21060): Implemented 1 bidirectional pins
+    Info (21061): Implemented 2822 logic cells
+    Info (21065): Implemented 1 PLLs
+    Info (21062): Implemented 21 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 11 warnings
+    Info: Peak virtual memory: 4897 megabytes
+    Info: Processing ended: Mon Dec  7 22:36:16 2026
+    Info: Elapsed time: 00:00:09
+    Info: Total CPU time (on all processors): 00:00:16
+
+
