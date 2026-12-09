@@ -6,16 +6,18 @@
 
 > **Trạng thái TV3:** đã tích hợp source, chạy self-checking simulation và Quartus/TimeQuest; xem [README TV3](README_TV3.md) cùng log và điều kiện timing. **Board DE10: NOT RUN**, chưa nghiệm thu toàn bộ Lab 3.
 
+**Bản làm việc chung của nhóm: [`main`](https://github.com/Tungle0210/dsp_fpga_lab3/tree/main).** [Tải ZIP từ `main`](https://github.com/Tungle0210/dsp_fpga_lab3/archive/refs/heads/main.zip), giải nén và mở `quartus/project/lab3_top.qpf` bằng Quartus. Nếu đã clone repo thì cập nhật `main` thay vì dùng lại ZIP hoặc nhánh chạy thử cũ.
+
 ---
 
 ## BẮT ĐẦU TỪ ĐÂY — NHIỆM VỤ TRÊN GITHUB
 
-| Vai trò | Issue công việc | Branch đề xuất |
-|---|---|---|
-| **TV1 — Bass + Mid** | [Issue #1: RTL + Testbench + FFT](https://github.com/Tungle0210/dsp_fpga_lab3/issues/1) | `feat/tv1-bass-mid` |
-| **TV2 — Treble + Gain** | [Issue #2: RTL + Testbench + KEY/SW](https://github.com/Tungle0210/dsp_fpga_lab3/issues/2) | `feat/tv2-treble-control` |
-| **TV3 — CODEC + FPGA** | [Issue #3: Audio RX/TX + Quartus](https://github.com/Tungle0210/dsp_fpga_lab3/issues/3) | `feat/tv3-audio-integration` |
-| **Leader — QA/Report** | [Issue #4: Review + nghiệm thu](https://github.com/Tungle0210/dsp_fpga_lab3/issues/4) | `docs/qa-report` |
+| Vai trò | Issue công việc |
+|---|---|
+| **TV1 — Bass + Mid** | [Issue #1: RTL + Testbench + FFT](https://github.com/Tungle0210/dsp_fpga_lab3/issues/1) |
+| **TV2 — Treble + Gain** | [Issue #2: RTL + Testbench + KEY/SW](https://github.com/Tungle0210/dsp_fpga_lab3/issues/2) |
+| **TV3 — CODEC + FPGA** | [Issue #3: Audio RX/TX + Quartus](https://github.com/Tungle0210/dsp_fpga_lab3/issues/3) |
+| **Leader — QA/Report** | [Issue #4: Review + nghiệm thu](https://github.com/Tungle0210/dsp_fpga_lab3/issues/4) |
 
 **Đọc chung:** [Thông số kỹ thuật](docs/SPECIFICATION.md) · [Bảng hệ số](docs/COEFFICIENTS_Q5_27.md) · [Test Plan](docs/VERIFICATION.md) · [Kiểm thử thuần SV](docs/RTL_ONLY_VERIFICATION.md). Các Issue hiện **chưa gán tên thành viên** vì chưa có GitHub username của họ.
 
@@ -83,7 +85,7 @@ Laptop / Phone (Line-Out)
 | Nội bộ IIR | **32-bit signed Q4.28** |
 | Hệ số | **32-bit signed Q5.27** (5 hệ số/biquad, 27 bộ cho 3 dải × 9 gain) |
 | DSP throughput | Ít nhất **1 mẫu/20.833 µs**, không mất mẫu |
-| Timing | Target **Fmax ≥ 50 MHz**, slack hợp lệ ≥ 0 ns; **chưa có số liệu thực** |
+| Timing | Target **Fmax ≥ 50 MHz**, slack hợp lệ ≥ 0 ns; đã đạt trong Quartus/TimeQuest: **Fmax 56,43 MHz**; chưa đo trên DE10 |
 
 **Tài liệu bắt buộc:** [Specification v1.0](docs/SPECIFICATION.md) · [Bảng coefficients Q5.27](docs/COEFFICIENTS_Q5_27.md).
 
@@ -148,25 +150,24 @@ module example_eq (
 
 ---
 
-## 5. GIT WORKFLOW — BẮT BUỘC
+## 5. CẬP NHẬT BẢN LÀM VIỆC CHUNG
 
-1. Clone repo và đọc README + SPECIFICATION + TASKS.
-2. Tạo branch riêng **feat/tv1-bass-mid**, **feat/tv2-treble-control** hoặc **feat/tv3-audio-integration**.
-3. Viết RTL + self-checking testbench; chỉ mở PR khi đã chạy test và lưu evidence.
-4. Commit rõ mục đích: feat(...), fix(...), test(...), docs(...). **Không push trực tiếp main**.
-5. Leader review → merge PR → mọi người pull lại main.
+Cả nhóm dùng `main` làm bản chung để chạy thử và tiếp tục Lab 3. Không cần ghép thủ công với nhánh hoặc bản ZIP cũ. Nếu chưa clone:
 
 ```bash
 git clone https://github.com/Tungle0210/dsp_fpga_lab3.git
 cd dsp_fpga_lab3
-git switch -c feat/tv1-bass-mid
-# ... code, chạy testbench, lưu log ...
-git add .
-git commit -m "feat(bass): add low-shelf biquad and testbench"
-git push -u origin feat/tv1-bass-mid
 ```
 
-Có thể làm trên máy cá nhân/EDA Playground/Questa, nhưng kết quả cuối phải tương thích Quartus trên DE10-Standard. Xem [Hướng dẫn làm việc](docs/WORKFLOW.md).
+Nếu đã clone, lưu các thay đổi đang làm trước, rồi cập nhật:
+
+```bash
+git switch main
+git pull --ff-only origin main
+```
+
+Mở `quartus/project/lab3_top.qpf` để biên dịch. Xem [README TV3](README_TV3.md) để chạy mô phỏng và kiểm tra trên DE10-Standard.
+
 
 ---
 
